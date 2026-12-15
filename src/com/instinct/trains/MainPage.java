@@ -24,6 +24,7 @@ public class MainPage {
     private LinearLayout colRef;
     private TextView fromVal, toVal, tabStation, tabNumber;
     private LinearLayout stationBlock, numberBlock, favChips, hero, heroBody, classChips, listCol;
+    private View favRowView;
     private View filterRow;
     private boolean stationMode = true;
     private String noQuery = null;
@@ -57,7 +58,8 @@ public class MainPage {
         tb.addView(summaryTv);
         col.addView(tb);
         col.addView(routeCard());
-        col.addView(favRow());
+        favRowView = favRow();
+        col.addView(favRowView);
         hero = buildHero();
         col.addView(hero);
         filterRow = filters();
@@ -229,6 +231,8 @@ public class MainPage {
         tabStation.setTextColor(station ? P.ink : P.muted);
         tabNumber.setBackground(Ui.round(station ? 0x00000000 : P.card, 11));
         tabNumber.setTextColor(station ? P.muted : P.ink);
+        // the favourites row (star + saved routes) belongs to the station search
+        if (favRowView != null) favRowView.setVisibility(station ? View.VISIBLE : View.GONE);
         if (!station) noInput.requestFocus();
     }
 
@@ -498,7 +502,9 @@ public class MainPage {
         hero.setVisibility(View.GONE);
         if (filterRow != null) filterRow.setVisibility(View.GONE);
         listCol.removeAllViews();
+        listCol.setPadding(0, Ui.dp(12), 0, 0); // the result sits right under the card, with one gap
         countTv.setText("");
+        countTv.setVisibility(View.GONE);
         String v = noQuery == null ? "" : noQuery;
         if (v.length() == 0) {
             titleTv.setText(S.t("بحث برقم القطار", "Search by train number"));
@@ -526,6 +532,8 @@ public class MainPage {
     private void renderStationResults() {
         Palette P = a.P;
         if (filterRow != null) filterRow.setVisibility(View.VISIBLE);
+        countTv.setVisibility(View.VISIBLE);
+        listCol.setPadding(0, 0, 0, 0);
         Calendar now = Calendar.getInstance();
         int h = now.get(Calendar.HOUR_OF_DAY), mi = now.get(Calendar.MINUTE);
         Calendar shown = Calendar.getInstance();

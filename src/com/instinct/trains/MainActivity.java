@@ -66,7 +66,7 @@ public class MainActivity extends Activity {
             buildUi();
         } catch (Throwable t) {
             android.widget.TextView tv = new android.widget.TextView(this);
-            tv.setText("تعذر تشغيل التطبيق\n" + t + "\n\nEgypt Trains 11.8 (89)");
+            tv.setText("تعذر تشغيل التطبيق\n" + t + "\n\nEgypt Trains 12.3 (94)");
             tv.setTextSize(14);
             tv.setPadding(40, 120, 40, 40);
             tv.setTextColor(0xFF0E1416);

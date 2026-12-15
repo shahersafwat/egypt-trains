@@ -314,8 +314,10 @@ public class Data {
         return 999999;
     }
 
+    /** Fare table for the pair, falling back to the reverse direction like the old app did. */
     public static Fare farePair(String from, String to) {
         Fare f = fares.get(from + "|" + to);
+        if (f == null) f = fares.get(to + "|" + from);
         return f;
     }
 

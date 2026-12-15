@@ -145,8 +145,13 @@ public class SettingsDialog {
 
         LinearLayout tiles = Ui.row(a);
         tiles.setLayoutParams(Ui.lpm(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 16, 0, 16, 0));
-        tiles.addView(tile(R.drawable.ic_whatsapp, S.t("تواصل", "Contact"), 0));
-        tiles.addView(tile(R.drawable.ic_share, S.t("مشاركة التطبيق", "Share app"), 8));
+        tiles.addView(tile(R.drawable.ic_whatsapp, S.t("تواصل", "Contact")));
+        // A real spacer between the tiles, not a margin: a margin set with setMargins is physical,
+        // so in RTL it landed on the outer edge, the cards touched, and the row sat off-centre.
+        View gap = new View(a);
+        gap.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(8), 1));
+        tiles.addView(gap);
+        tiles.addView(tile(R.drawable.ic_share, S.t("مشاركة التطبيق", "Share app")));
         root.addView(tiles);
 
         TextView note = Ui.tv(a, S.t("اللي هيستلم ملف التطبيق لازم يسمح للموبايل بتاعه إنه يثبّت تطبيقات من خارج المتجر قبل ما يفتحه.",
@@ -197,12 +202,12 @@ public class SettingsDialog {
         return row;
     }
 
-    private View tile(int icon, String label, int marginStart) {
+    private View tile(int icon, String label) {
         Palette P = a.P;
         LinearLayout t = Ui.col(a);
         t.setGravity(Gravity.CENTER);
         t.setBackground(Ui.roundStroke(P.field, 16, P.line, 0.8f));
-        t.setLayoutParams(Ui.lpm(0, Ui.dp(94), marginStart, 0, 0, 0));
+        t.setLayoutParams(Ui.lpm(0, Ui.dp(94), 0, 0, 0, 0));
         ((LinearLayout.LayoutParams) t.getLayoutParams()).weight = 1;
         LinearLayout gl = Ui.row(a);
         gl.setGravity(Gravity.CENTER);
@@ -217,7 +222,12 @@ public class SettingsDialog {
         if (icon == R.drawable.ic_share) {
             t.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
-                    String r = ShareKit.shareApk(a, "EgyptTrains-11.8.apk", S.t("مشاركة التطبيق", "Share app"));
+                    String vn = "13.0";
+                    try {
+                        String vnReal = a.getPackageManager().getPackageInfo(a.getPackageName(), 0).versionName;
+                        if (vnReal != null && vnReal.length() > 0) vn = vnReal;
+                    } catch (Throwable ignored) { }
+                    String r = ShareKit.shareApk(a, "EgyptTrains-" + vn + ".apk", S.t("مشاركة التطبيق", "Share app"));
                     if (r.startsWith("ok")) Ui.toast(a, S.t("اتفتح شيت المشاركة", "The share sheet opened"));
                     else Ui.toast(a, S.t("مشاركة التطبيق ما فتحتش", "The app share did not open"));
                 }

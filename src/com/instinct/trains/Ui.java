@@ -89,9 +89,17 @@ public class Ui {
         return p;
     }
 
+    /**
+     * Margins written start-then-end. Every asymmetric call in the app uses the pair as "gap before
+     * this view" and "gap after it", so the two are applied with setMarginStart/setMarginEnd: in
+     * English that is left/right exactly as before, and in Arabic the gaps follow the content
+     * instead of staying on a physical side. Symmetric calls are unaffected.
+     */
     public static LinearLayout.LayoutParams lpm(int w, int h, float l, float t, float r, float b) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
-        p.setMargins(dp(l), dp(t), dp(r), dp(b));
+        p.setMargins(0, dp(t), 0, dp(b));
+        p.setMarginStart(dp(l));
+        p.setMarginEnd(dp(r));
         return p;
     }
 

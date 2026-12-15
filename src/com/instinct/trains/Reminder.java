@@ -71,7 +71,9 @@ public class Reminder {
         long at = dep - mins * 60000L;
         if (at < System.currentTimeMillis() + 20000L) at = System.currentTimeMillis() + 20000L;
         String title = S.t("قطار ", "Train ") + r.train.n + " · " + Data.hhmm(r.dep, a.h24);
-        String body = S.t("القطار بيقوم من ", "Departs ") + Data.st(a.from) + S.t(" بعد ", " in ") + mins + S.t(" دقيقة", " min");
+        // The card's own boarding station, not the route's: train-number results start elsewhere.
+        String board = r.train.stops.get(r.i).name;
+        String body = S.t("القطار بيقوم من ", "Departs ") + Data.st(board) + S.t(" بعد ", " in ") + mins + S.t(" دقيقة", " min");
         schedule(a, key(a, r), at, title, body);
         a.prefs.setAlarm(key(a, r), at, title, body);
         Ui.toast(a, S.t("تنبيه واحد بس: هفكّرك قبل القيام بـ", "One reminder: I'll alert you ") + mins + S.t(" دقيقة", " min before"));
