@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواعيد القطارات</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#eef2f1;color:#17251f;
+    font-family:-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",system-ui,sans-serif}
+  body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+  .top{background:linear-gradient(160deg,var(--top1) 0%,var(--top2) 100%);color:#fff;
+    padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 22px;border-radius:0 0 22px 22px}
+  .brand{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;opacity:.92;margin-bottom:14px}
+  .brand .clock{background:rgba(255,255,255,.16);border-radius:9px;padding:3px 9px;font-variant-numeric:tabular-nums;direction:ltr}
+  .route{display:flex;align-items:center;gap:10px;justify-content:space-between;
+    background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .route .st{display:flex;flex-direction:column;gap:2px;flex:1;background:none;border:0;color:#fff;font-family:inherit;text-align:right;padding:0}
+  .route .st.to{align-items:flex-end;text-align:left}
+  .route .st span{font-size:11px;opacity:.8}
+  .route .st b{font-size:16px;font-weight:700}
+  .swapbtn{background:rgba(255,255,255,.2);border:0;color:#fff;width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:17px}
+  h1{font-size:19px;margin:0 0 8px;font-weight:700;line-height:1.35}
+  .back{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:12px;padding:7px 12px;font-size:12px;font-family:inherit;margin-bottom:10px}
+  .back b{font-weight:700}
+  .sub{font-size:12.5px;opacity:.85;line-height:1.6}
+  .wrap{padding:0 12px}
+  .searchcard{background:#fff;border-radius:20px;box-shadow:0 8px 22px rgba(15,50,40,.12);
+    margin:-18px 12px 0;padding:12px;position:relative;z-index:3}
+  .tabs{display:flex;background:#f1f4f3;border-radius:13px;padding:4px;margin-bottom:11px}
+  .tab{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font-size:13px;color:#4a615b;font-family:inherit}
+  .tab.on{background:#fff;color:var(--accent);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .flds{position:relative;border:1px solid #e4eae8;border-radius:14px;margin-bottom:10px;background:#fff}
+  .fld{position:relative;padding:9px 14px}
+  .fld:first-child{border-bottom:1px solid #eef1f0}
+  .fld span{display:block;font-size:11px;color:#83948f;margin-bottom:2px}
+  .fld input{width:100%;border:0;background:none;outline:none;font-family:inherit;
+    font-size:15px;font-weight:700;color:#17251f;padding:0}
+  .dd{position:absolute;top:calc(100% + 4px);right:-1px;left:-1px;background:#fff;border-radius:14px;
+    box-shadow:0 10px 28px rgba(15,50,40,.18);max-height:230px;overflow-y:auto;display:none;z-index:12;
+    border:1px solid #eef1f0}
+  .dd.open{display:block}
+  .dd div{padding:12px 14px;font-size:14.5px;border-bottom:1px solid #f4f7f6;cursor:pointer}
+  .dd div:last-child{border-bottom:0}
+  .dd div:active{background:#f2f6f4}
+  .dd .none{padding:14px;color:#8b9a95;font-size:13px;text-align:center;cursor:default}
+  .gobtn{width:100%;border:0;border-radius:13px;background:var(--accent);color:#fff;font-family:inherit;
+    font-size:15px;font-weight:700;padding:13px;box-shadow:0 2px 8px rgba(15,90,70,.18)}
+  .gobtn:active{background:var(--top1)}
+  .noinput{width:100%;box-sizing:border-box;border:1px solid #e4eae8;border-radius:13px;
+    padding:14px;font-size:15px;font-family:inherit;margin-bottom:10px;outline:none;text-align:center}
+  .next{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(15,50,40,.10);
+    margin:12px 12px 0;padding:12px 14px;position:relative;z-index:2}
+  .next .head{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:8px}
+  .next .lbl{display:flex;align-items:center;gap:6px;color:#0f7a5f;font-weight:700}
+  .next .dot{width:8px;height:8px;border-radius:50%;background:#12a37c}
+  .next .cd{background:#fdf0e2;color:#b4600f;border-radius:8px;padding:3px 9px;font-weight:700}
+  .next .main{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .next .time{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .next .time small{font-size:13px;font-weight:600;margin-inline-start:3px}
+  .next .tinfo{text-align:left}
+  .next .tno{font-size:14px;font-weight:700}
+  .next .ttype{font-size:11.5px;color:#6b7d78;margin-top:2px}
+  .next .meta{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:9px;
+    border-top:1px solid #eef1f0;font-size:12px;color:#5c6f69}
+  .next .meta span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .sec{font-size:16px;font-weight:700;margin:20px 4px 10px;text-align:center}
+  .bar{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;font-size:12.5px;color:#5c6f69}
+  .bar b{color:#17251f}
+  .bar .acts{display:flex;gap:8px}
+  .bar .btn{background:#fff;border:1px solid #e2e8e6;border-radius:11px;padding:7px 11px;font-size:12.5px;
+    color:#3d514c;font-family:inherit}
+  .bar .btn.on{background:#0f7a5f;color:#fff;border-color:#0f7a5f}
+  .chips{display:flex;gap:8px;overflow:auto;padding:0 2px 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:#fff;border:1px solid #e2e8e6;border-radius:20px;padding:7px 13px;
+    font-size:12.5px;color:#3d514c;font-family:inherit;white-space:nowrap}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .card{background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:10px;
+    box-shadow:0 3px 12px rgba(15,50,40,.07)}
+  .card.now{border:1.5px solid #7fd0b4}
+  .card.past{}
+  .crow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cno{display:flex;align-items:center;gap:9px}
+  .ic{width:34px;height:34px;border-radius:11px;background:#eef2f1;display:flex;align-items:center;justify-content:center}
+  .ic svg{width:19px;height:19px;fill:#4a615b}
+  .cno b{font-size:15px}
+  .cno i{font-style:normal;font-size:12px;color:#6b7d78;margin-inline-start:6px}
+  .pill{background:#f1f4f3;border-radius:9px;padding:4px 9px;font-size:11.5px;color:#4a615b}
+  .note{font-size:11.5px;color:#c07616;margin:7px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rline{display:flex;align-items:center;gap:8px;margin-top:11px}
+  .rline .t{font-size:17px;font-weight:750;min-width:64px}
+  .rline .t small{font-size:11px;font-weight:600;color:#6b7d78;margin-inline-start:2px}
+  .rline .t.arr{text-align:left}
+  .rline .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6b7d78;font-size:10.5px}
+  .rline .rail{width:100%;display:flex;align-items:center;gap:0}
+  .rline .rail .d{width:8px;height:8px;border-radius:50%;background:#c98a2e}
+  .rline .rail .l{flex:1;height:2px;background:#dfe5e3}
+  .rline .rail .d2{width:8px;height:8px;border-radius:2px;background:#5c6f69}
+  .cfoot{display:flex;justify-content:flex-start;margin-top:10px;align-items:center;gap:7px;flex-wrap:wrap}
+  .rline2{display:flex;align-items:flex-start;gap:8px;margin-top:10px}
+  .rline2 .col{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .rline2 .col .lbl{font-size:10.5px;color:var(--muted)}
+  .rline2 .col b{font-size:19px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;display:flex;align-items:center;gap:3px}
+  .rline2 .col .stn{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px}
+  .rline2 .col.end{align-items:flex-end;text-align:left}
+  .rline2 .mid2{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:9px;min-width:0}
+  .rline2 .mid2 .dur{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .rline2 .mid2 .rail{width:100%;display:flex;align-items:center}
+  .rline2 .rail .d{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .rline2 .rail .l{flex:1;height:2px;background:var(--line);margin:0 2px}
+  .rline2 .rail .d2{width:8px;height:8px;border-radius:2px;background:#5c6f69;flex:0 0 auto}
+  .dl{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+  .dl .dt{width:7px;height:7px;border-radius:50%;background:#12a37c;flex:0 0 auto}
+  .dl.off{color:#b4600f}
+  .dl.off .dt{background:#c98a2e}
+  .price{background:#f1f6f4;border-radius:9px;padding:5px 10px;font-size:12px;color:#1d6b52;font-weight:600}
+  .price b{font-size:13px}
+  .price span{color:#6b7d78;font-weight:400;margin-inline-end:6px}
+  .empty{background:#fff;border-radius:16px;padding:22px;text-align:center;color:#6b7d78;font-size:13px;line-height:1.8}
+  .scrim{position:fixed;inset:0;background:rgba(10,25,20,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#fff;
+    border-radius:22px 22px 0 0;transform:translateY(102%);visibility:hidden;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s;
+    max-height:78%;display:flex;flex-direction:column;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+    box-shadow:0 -18px 50px rgba(0,0,0,.25)}
+  .sheet.open{transform:translateY(0);visibility:visible;box-shadow:0 -18px 50px rgba(0,0,0,.25)}
+  .sheet:not(.open){box-shadow:none}
+  .sheet.dragging{transition:none!important}
+  html.locked,body.locked{overflow:hidden}
+  .sheet ul{overscroll-behavior:contain}
+  .grabwrap{padding:0 0 6px;cursor:pointer}
+  .grab{width:38px;height:4px;border-radius:2px;background:#d6dedb;margin:0 auto}
+  .sheet .x{position:absolute;top:10px;left:10px;width:32px;height:32px;border:0;border-radius:50%;
+    background:#f1f4f3;color:#4a615b;font-size:18px;display:flex;align-items:center;justify-content:center;font-family:inherit}
+  .sheet h3{margin:0;padding:0 20px 10px;font-size:15px;font-weight:700}
+  .sheet ul{list-style:none;margin:0;padding:0 8px;overflow-y:auto;max-height:58vh;-webkit-overflow-scrolling:touch}
+  .sheet li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+    padding:11px 12px;border-bottom:1px solid #f0f3f2;font-size:14px}
+  .sheet li.stop{border-radius:0}
+  .fullpick{position:fixed;inset:0;background:#fff;z-index:40;display:none;flex-direction:column}
+  .fullpick.open{display:flex}
+  .fphead{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 8px;border-bottom:1px solid #eef1f0}
+  .fphead b{font-size:15px}
+  .fpback{width:34px;height:34px;border:0;border-radius:50%;background:#f1f4f3;color:#3d514c;
+    font-size:20px;line-height:1;font-family:inherit}
+  .fpsearch{padding:10px 12px;border-bottom:1px solid #eef1f0}
+  .fpsearch input{width:100%;box-sizing:border-box;background:#f4f7f6;border:1px solid #e2e8e6;
+    color:#17251f;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;outline:none}
+  #pList{flex:1 1 auto;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:0 0 40px}
+  .sheet li.pick2{padding:14px 14px;border-bottom:1px solid #f0f3f2;cursor:pointer;font-size:15px}
+  .sheet li.pick2:active{background:#f4f7f6}
+  .sheet li.pick2.on{color:#0f7a5f;font-weight:700}
+  .sheet li.stop.on{background:#eaf6f1;border-radius:10px;border-bottom-color:transparent}
+  .sheet li.stop .sn{font-size:14px}
+  .sheet li.stop.on .sn{font-weight:700;color:#0f7a5f}
+  .sheet li.stop .st{color:#5c6f69;font-variant-numeric:tabular-nums;direction:ltr}
+  .sheet li.stop.on .st{color:#0f7a5f;font-weight:700}
+  .sheet li.stop .dot{width:8px;height:8px;border-radius:50%;background:#dfe5e3;flex:0 0 auto;margin-top:6px}
+  .sheet li.stop.on .dot{background:#12a37c}
+  .sheet li.stop .wrap2{display:flex;gap:10px;align-items:flex-start;flex:1}
+  .sheet .empty{background:none;padding:26px 16px}
+  .foot{text-align:center;font-size:11px;color:#8b9a95;padding:14px 16px 4px;line-height:1.7}
+
+  .bell{display:inline-flex;align-items:center;gap:5px;background:var(--field);color:var(--muted);
+    border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:600;
+    margin-inline-start:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bell.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .bell svg{width:14px;height:14px}
+
+  .card.offday{box-shadow:none;border:1px dashed var(--line)}
+  .offbadge{background:#fdeceb;color:#b3261e;border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+  .offbadge .ico{width:11px;height:11px}
+  .offbadge.soft{background:#f2f5f4;color:#5c6b66}
+  body.dark .offbadge.soft{background:#1d2528;color:#9aa8a3}
+  body.dark .offbadge{background:#3a1d1b;color:#ff9b93}
+  .nfoot{display:flex;margin-top:10px}
+  #ttToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#12181a;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;max-width:88%;
+    text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  #ttToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+
+<style>
+  .ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:0 0 auto}
+  .ic{width:37px;height:37px;border-radius:12px;background:#eef2f1;display:flex;align-items:center;justify-content:center;color:#41605a}
+  .ic .ico{width:20px;height:20px}
+  .ic.ac{background:#e6f0f6;color:#2a6d89}
+  .ic.vip{background:#fdf2df;color:#b4600f}
+  .ic.fast{background:#e8f5ef;color:#0f7a5f}
+  .ic.sleep{background:#eee9f8;color:#6b4fa0}
+  .brand .emblem{display:flex;align-items:center;gap:7px}
+  .brand .bico{width:25px;height:25px;border-radius:9px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+  .brand .bico .ico{width:15px;height:15px;stroke-width:2}
+  .brand .clock{display:inline-flex;align-items:center;gap:5px}
+  .brand .clock .ico{width:12px;height:12px;opacity:.85;stroke-width:2}
+  .swapbtn{background:rgba(255,255,255,.2);border:0;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .swapbtn .ico{width:19px;height:19px;stroke-width:2}
+  .sheet .x .ico{width:16px;height:16px;stroke-width:2.1}
+  .tab{display:flex;align-items:center;justify-content:center;gap:6px}
+  .tab .ico{width:15px;height:15px;opacity:.8;stroke-width:1.9}
+  .tab.on .ico{opacity:1}
+  .next .lbl{gap:5px}
+  .next .lbl .ico{width:13px;height:13px;stroke-width:2}
+  .next .meta span{gap:4px}
+  .next .meta .ico{width:13px;height:13px;opacity:.75}
+  .bar .btn{display:inline-flex;align-items:center;gap:5px}
+  .bar .btn .ico{width:13px;height:13px;stroke-width:2}
+  .pill{display:inline-flex;align-items:center;gap:4px}
+  .pill .ico{width:12px;height:12px;opacity:.7}
+  .chip{display:inline-flex;align-items:center;gap:6px}
+  .chip .cdot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:#0f7a5f}
+  .chip.on .cdot{background:#fff}
+  .empty .ico{width:34px;height:34px;color:#b9c6c2;margin-bottom:9px;stroke-width:1.6}
+  .rline .rail .l{flex:1;height:2px;background:repeating-linear-gradient(90deg,#cdd8d4 0 4px,transparent 4px 8px)}
+  .rline .rail .d{width:9px;height:9px;border-radius:50%;background:#fff;border:2.5px solid #c98a2e;box-sizing:border-box}
+  .rline .rail .d2{width:9px;height:9px;border-radius:3px;background:#5c6f69}
+  .sheet li.stop .dot{width:10px;height:10px;border-radius:50%;background:#e7edeb;flex:0 0 auto;margin-top:5px;box-shadow:inset 0 0 0 1px #d3dcda}
+  .sheet li.stop.on .dot{background:#12a37c;box-shadow:0 0 0 3px rgba(18,163,124,.16)}
+</style>
+<style>
+  .fld{padding:8px 14px;min-height:0}
+  .fld span{line-height:1.3}
+  .fld input{height:22px;line-height:22px;padding:0;margin:0}
+  .flds .swapbtn{position:absolute;top:50%;left:12px;transform:translateY(-50%);width:34px;height:34px;
+    border-radius:50%;background:#0f7a5f;color:#fff;border:3px solid #fff;
+    box-shadow:0 2px 7px rgba(15,90,70,.28);z-index:6;display:flex;align-items:center;justify-content:center}
+  .flds .swapbtn:active{background:#0b5c48}
+  .flds .swapbtn .ico{width:16px;height:16px;stroke-width:2.2}
+  .fld{padding-inline-start:56px}
+  .gobtn{background:#0f7a5f;box-shadow:0 3px 10px rgba(15,90,70,.25)}
+  .gobtn:active{background:#0b5c48}
+  .tabs{padding:4px}
+  .tab{padding:8px 6px}
+</style>
+<style>
+  .price{display:inline-flex;align-items:center;gap:5px;background:#eaf4f0;border-radius:9px;
+    padding:5px 10px;font-size:12px;color:#14624c;font-weight:700}
+  .price.alt{background:#f4f1ea;color:#7a5a1f}
+  .cfoot{display:flex;gap:6px;flex-wrap:wrap}
+  [data-theme="dark"] .price.alt{background:#332a1c;color:#e0bb7a}
+  .price .ico{width:13px;height:13px;opacity:.8;stroke-width:2}
+  .rline .t .nd{display:inline-flex;align-items:center;margin-inline-start:3px;vertical-align:-3px;color:#b4600f}
+  .rline .t .nd .ico{width:13px;height:13px;stroke-width:2.2}
+  [data-theme="dark"] .rline .t .nd{color:#f0b463}
+</style>
+<style>
+  .brand .hright{display:inline-flex;align-items:center;gap:7px}
+  .brand .gear{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.18);border:0;color:#fff;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0}
+  .brand .gear .ico{width:19px;height:19px;stroke-width:2.1}
+  .brand .tbtn{color:var(--accent)}
+  [data-theme="dark"] #ttToast{background:#e9edf1;color:#0d0e11}
+  .srow{padding:0 16px}
+  .slbl{display:block;font-size:12px;color:#7d8f89;margin:10px 0 8px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;border:1px solid #e2e8e6;background:#fff;border-radius:12px;padding:11px 4px;
+    font-size:13px;font-family:inherit;color:#3d514c}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .sfoot{display:block;font-size:11px;color:#93a49f;padding:14px 0 4px}
+</style>
+<style>
+  :root{
+    --bg:#f5f6f7; --card:#ffffff; --ink:#0f1416; --muted:#707c82; --line:#e8eaec;
+    --field:#f1f2f4; --accent:#0f7a5f; --accent-ink:#ffffff; --accent-soft:#e8f3ef;
+    --top1:#17564a; --top2:#2a7f68;
+    --pill:#11181b; --pill-ink:#ffffff; --shadow:0 6px 20px rgba(16,30,26,.07);
+    --shadow-lg:0 10px 30px rgba(16,30,26,.10);
+  }
+  [data-theme="dark"]{
+    --bg:#0d0e11; --card:#171a1e; --ink:#f2f4f6; --muted:#98a0a8; --line:#282c31;
+    --field:#1f2227; --accent:#8f9ce0; --accent-ink:#0b0e18; --accent-soft:#242942;
+    --pill:#eef1f4; --pill-ink:#0d0e11; --shadow:0 6px 18px rgba(0,0,0,.45);
+    --shadow-lg:0 10px 26px rgba(0,0,0,.55);
+    --btn:color-mix(in srgb, var(--accent) 40%, #14161b); --btn-ink:#eef1f7;
+  }
+  /* dark: neutral surfaces, green only as a small accent, price in amber so money stands out */
+  [data-theme="dark"] .gobtn{background:var(--btn);color:var(--btn-ink)}
+  [data-theme="dark"] .gobtn:active{background:#333a3d}
+  [data-theme="dark"] .seg button.on{background:var(--pill);border-color:var(--pill);color:var(--pill-ink)}
+  [data-theme="dark"] .chip.on{background:#23262b;border-color:#23262b;color:#e8ebee}
+  [data-theme="dark"] .card{border:1px solid var(--line)}
+  [data-theme="dark"] .chip.on .cdot{background:var(--accent)}
+  html{background:var(--bg);color-scheme:light}
+  [data-theme="dark"]{color-scheme:dark}
+  body{background:var(--bg);color:var(--ink);min-height:100vh}
+  .top{background:var(--bg);color:var(--ink);border-radius:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 22px}
+  .brand{color:var(--muted);margin-bottom:16px;font-size:12.5px}
+  html[data-accent="indigo"]{--accent:#4a5578;--accent-soft:#eceef5;--top1:#2f3752;--top2:#5a6790}
+  html[data-accent="indigo"][data-theme="dark"]{--accent:#8f9ce0;--accent-soft:#242942;--accent-ink:#0b0e18}
+  html[data-accent="blue"]{--accent:#1d5fa8;--accent-soft:#e6eefa;--top1:#123a63;--top2:#1f6bb8}
+  html[data-accent="blue"][data-theme="dark"]{--accent:#5aa0ec;--accent-soft:#152a42;--accent-ink:#06182b}
+  html[data-accent="teal"]{--accent:#0d6f76;--accent-soft:#e3f2f3;--top1:#0d4a4f;--top2:#12808a}
+  html[data-accent="teal"][data-theme="dark"]{--accent:#4fc2c9;--accent-soft:#0f2b2d;--accent-ink:#04282a}
+  html[data-accent="purple"]{--accent:#5a3fa0;--accent-soft:#ece7f8;--top1:#33235e;--top2:#6a4cb8}
+  html[data-accent="purple"][data-theme="dark"]{--accent:#a08ce8;--accent-soft:#221c38;--accent-ink:#150d2b}
+  html[data-accent="amber"]{--accent:#a85a10;--accent-soft:#fdf0e2;--top1:#6b3a09;--top2:#c1731c}
+  html[data-accent="amber"][data-theme="dark"]{--accent:#e0a85a;--accent-soft:#2e2214;--accent-ink:#2b1a06}
+  html[data-accent="red"]{--accent:#9b2c2c;--accent-soft:#fbe9e9;--top1:#5e1a1a;--top2:#b03535}
+  html[data-accent="red"][data-theme="dark"]{--accent:#e57373;--accent-soft:#33191a;--accent-ink:#2b0a0a}
+  .sws{display:flex;gap:10px;flex-wrap:wrap}
+  .sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw.on{border-color:var(--ink);box-shadow:none}
+  .brand .bico{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+  .brand .gear{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+  .brand .clock{background:var(--card);color:var(--ink);box-shadow:var(--shadow);padding:5px 10px;border-radius:10px}
+  .brand .clock.dayp{direction:rtl;font-weight:600;font-size:12px;padding:5px 9px;cursor:pointer}
+  .brand .clock.dayp.on{background:var(--accent);color:#fff}
+  .brand .clock.dayp.reset{font-weight:700}
+
+  h1{font-size:22px;font-weight:800;letter-spacing:-.2px;margin:0 0 8px;line-height:1.3}
+  .sub{color:var(--muted);font-size:12.5px}
+  .searchcard{margin:12px 12px 0;background:var(--card);border-radius:24px;box-shadow:var(--shadow-lg);padding:14px}
+  .tabs{background:transparent;padding:0;gap:8px;margin-bottom:14px}
+  .tab{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:11px 6px;font-size:13px;font-weight:600}
+  .tab.on{background:var(--pill);border-color:var(--pill);color:var(--pill-ink);box-shadow:none}
+  .flds{border:0;background:transparent;margin-bottom:12px}
+  .fld{background:var(--field);border-radius:16px;padding:12px 16px;border:0;margin-inline-end:54px}
+  .fld:first-child{border-bottom:0;margin-bottom:10px}
+  .fld span{color:var(--muted);font-size:11.5px;margin-bottom:4px}
+  .fld input{color:var(--ink);font-size:16px;font-weight:700}
+  .flds .swapbtn{left:0;width:40px;height:40px;background:var(--card);color:var(--ink);
+    border:1px solid var(--line);box-shadow:var(--shadow)}
+  .flds .swapbtn:active{background:var(--field)}
+  .gobtn{background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:15px;font-size:15.5px;box-shadow:none}
+  .gobtn:active{filter:brightness(.94)}
+  .next{background:var(--card);border-radius:22px;box-shadow:var(--shadow);margin:12px 12px 0;padding:14px 16px}
+  .next .lbl{color:var(--accent)}
+  .next .cd{background:var(--accent-soft);color:var(--accent)}
+  .next .time{color:var(--ink);font-size:28px}
+  .next .tno{color:var(--ink)}
+  .next .ttype,.next .meta{color:var(--muted)}
+  .next .meta{border-top:1px solid var(--line)}
+  .sec{color:var(--ink);font-size:17px;margin:22px 4px 12px}
+  .bar{color:var(--muted)}
+  .bar b{color:var(--ink)}
+  .bar .btn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:9px 13px}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:14px;padding:9px 14px;font-weight:600}
+  .chip.on{background:var(--pill);border-color:var(--pill);color:var(--pill-ink)}
+  .chip.on .cdot{background:var(--pill-ink)}
+  .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:15px 16px;margin-bottom:12px}
+  .card.now{border:1.5px solid var(--accent)}
+  .cno b{color:var(--ink)}
+  .cno i{color:var(--muted)}
+  .ic{background:var(--field);color:var(--ink);border-radius:13px;width:38px;height:38px}
+  .ic.ac{background:#e7f1f6;color:#2a6d89}
+  .ic.vip{background:#fdf2df;color:#b4600f}
+  .ic.fast{background:#e8f5ef;color:#0f7a5f}
+  .ic.sleep{background:#eee9f8;color:#6b4fa0}
+  [data-theme="dark"] .ic.ac{background:#16303a;color:#6fb6d4}
+  [data-theme="dark"] .ic.vip{background:#3a2a12;color:#e0a85a}
+  [data-theme="dark"] .ic.fast{background:#16332b;color:#5fd0a8}
+  [data-theme="dark"] .ic.sleep{background:#2a2340;color:#a795e0}
+  .pill{background:var(--field);color:var(--muted);border-radius:10px;padding:5px 10px}
+  .rline .t{color:var(--ink)}
+  .rline .t small{color:var(--muted)}
+  .rline .mid{color:var(--muted)}
+  .rline .rail .l{background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
+  .rline .rail .d{background:var(--card);border:2.5px solid var(--accent)}
+  .rline .rail .d2{background:var(--muted)}
+  .price{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:6px 11px}
+  .price.alt{background:var(--field);color:var(--muted)}
+  .empty{background:var(--card);color:var(--muted);box-shadow:var(--shadow)}
+  .foot{color:var(--muted)}
+  .dd{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .dd div{border-bottom:1px solid var(--line);color:var(--ink)}
+  .dd div:active{background:var(--field)}
+  .dd .none{color:var(--muted)}
+  .noinput{background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:16px}
+  .sheet{background:var(--card)}
+  .sheet h3{color:var(--ink)}
+  .sheet li{color:var(--ink);border-bottom:1px solid var(--line)}
+  .sheet .x,.fpback{background:var(--field);color:var(--ink)}
+  .sheet li.stop.on{background:var(--accent-soft)}
+  .sheet li.stop.on .sn,.sheet li.stop.on .st{color:var(--accent)}
+  .sheet li.stop .dot{background:var(--field);box-shadow:inset 0 0 0 1px var(--line)}
+  .sheet li.stop.on .dot{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .seg button{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .slbl,.sfoot{color:var(--muted)}
+  .scrim{background:rgba(8,14,12,.5)}
+</style>
+<style>
+  [data-theme] .sheet li.stop .st{color:var(--muted)}
+  [data-theme] .sheet li.stop.on .st{color:var(--accent)}
+  [data-theme] .sheet li.stop .sn{color:var(--ink)}
+  [data-theme] .sheet li.stop.on .sn{color:var(--accent)}
+  [data-theme] .fullpick{background:var(--card)}
+  [data-theme] .fphead{border-bottom:1px solid var(--line)}
+  [data-theme] .fpsearch{border-bottom:1px solid var(--line)}
+  [data-theme] .fpsearch input{background:var(--field);border:1px solid var(--line);color:var(--ink)}
+  [data-theme] .grab{background:var(--line)}
+  [data-theme] .bar .btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  [data-theme] .card .note{color:var(--accent)}
+</style>
+<style>
+  .next{cursor:pointer}
+  .next .meta .nxp{color:var(--accent);font-weight:700}
+  .sheet li.seghead{background:var(--field);border-radius:12px;margin:0 4px 8px;border-bottom:0;
+    display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:10px 12px}
+  .sheet li.seghead .shp{color:var(--accent);font-weight:700}
+  .sheet li.seghead:last-child{margin:8px 4px 0}
+</style>
+<style>
+  .price b{font-size:14px;font-weight:800;letter-spacing:-.2px}
+  .next .meta .nxp{font-size:13px}
+  .next .meta .nxp .ico{opacity:1}
+</style>
+<style>
+  .next .head{gap:8px}
+  .next .nprice{display:inline-flex;align-items:center;background:var(--accent-soft);color:var(--accent);
+    border-radius:10px;padding:5px 11px;font-size:12.5px;font-weight:800}
+  .next .nprice:empty{display:none}
+  .next .cd{margin-inline-start:auto}
+</style>
+<style>
+  .next .nprice{gap:6px;font-size:12px}
+  .next .nprice .npk{font-weight:600;opacity:.8;font-size:11.5px}
+  .next .meta .cls{color:var(--ink);font-weight:700}
+</style>
+
+<style>
+  /* quick tiles */
+  .tiles{display:flex;gap:9px;margin:10px 12px 0}
+  .tile{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;
+    background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 8px;
+    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);
+    box-shadow:0 3px 10px rgba(15,50,40,.06)}
+  .tile:active{background:var(--field)}
+  .tile .tic{width:29px;height:29px;border-radius:10px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .tile .tic .ico{width:16px;height:16px;stroke-width:1.9}
+  .tile span.lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* fare sheet */
+  .farebody{overflow-y:auto;padding:0 12px 4px;max-height:58vh;-webkit-overflow-scrolling:touch}
+  .flds2{border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden;margin-bottom:10px}
+  .flds2 .fld{padding:10px 14px;margin:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line)}
+  .flds2 .fld:last-child{border-bottom:0}
+  .flds2 .fld span{font-size:11px;color:var(--muted)}
+  .flds2 .fld input{font-size:15px;font-weight:700;color:var(--ink)}
+  .fr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;
+    border-bottom:1px solid var(--line);font-size:14px}
+  .fr:last-of-type{border-bottom:0}
+  .fr .fl{display:flex;align-items:center;gap:8px;color:var(--ink)}
+  .fr .fl .ico{width:16px;height:16px;color:var(--muted)}
+  .fr .fv{font-weight:800;font-size:15px;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .frnote{font-size:11.5px;color:var(--muted);padding:7px 2px 2px;line-height:1.65}
+  .fhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;
+    color:var(--muted);padding:2px 2px 9px}
+  .fhead b{color:var(--ink);font-size:13.5px}
+  /* all trains */
+  .allsearch{padding:0 12px 9px}
+  .allsearch input{width:100%;box-sizing:border-box;background:var(--field);border:1px solid var(--line);
+    color:var(--ink);border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;outline:none}
+  #allList{list-style:none;margin:0;padding:0 8px 40px;overflow-y:auto;max-height:56vh;-webkit-overflow-scrolling:touch}
+  #allList li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;
+    border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+  #allList li .an{display:flex;flex-direction:column;gap:2px;min-width:0}
+  #allList li .an b{font-size:14px}
+  #allList li .an span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:196px}
+  #allList li .at{flex:0 0 auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr}
+  #pList li{list-style:none;padding:14px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+  #pList li:active{background:var(--field)}
+  .fpsearch input::placeholder,.allsearch input::placeholder{color:var(--muted)}
+  html[dir="ltr"] .sheet h3{padding-left:52px}
+  html[dir="rtl"] .sheet h3{padding-right:52px}
+</style>
+
+<style>
+  /* v8.8 route panel */
+  .flds{display:flex;align-items:stretch;border:0;background:none;border-radius:0;
+    padding:0;padding-inline-end:50px;margin-bottom:10px;position:relative;gap:0}
+  .fldcol{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .flds .fld{background:var(--field);border-radius:15px;border:0;padding:11px 15px;margin:0;
+    position:relative;min-height:57px;display:flex;flex-direction:column;justify-content:center}
+  .flds .fld span{font-size:11px;color:var(--muted);margin-bottom:3px;line-height:1.2}
+  .flds .fld input{font-size:16px;font-weight:700;color:var(--ink);height:21px;line-height:21px;
+    padding:0;padding-inline-end:26px;margin:0}
+  .flds .chev{position:absolute;inset-inline-end:13px;top:50%;transform:translateY(-50%);
+    width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+  .vrail{width:26px;display:flex;flex-direction:column;align-items:center;padding:19px 0;flex:0 0 auto}
+  .vrail .vd{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+  .vrail .vd.o{background:transparent;border:3px solid var(--accent);box-sizing:border-box}
+  .vrail .vd.f{background:var(--ink)}
+  .vrail .vl{flex:1;width:2px;background:var(--line);margin:4px 0;min-height:14px}
+  .flds .swapbtn{position:absolute;top:50%;inset-inline-end:0;
+    transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+    background:var(--card);color:var(--accent);border:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(15,50,40,.10);display:flex;align-items:center;justify-content:center;z-index:6}
+  .flds .swapbtn .ico{width:17px;height:17px;stroke-width:2.2}
+  html[dir="ltr"] .flds .swapbtn{inset-inline-end:0}
+</style>
+
+<style>
+  /* v8.9 next card = same detail as the list cards */
+  #nextBody .card{background:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:0}
+  #nextBody .card.now{border:0}
+  #nextBody .cfoot{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .next .head{margin-bottom:11px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2.6a9.4 9.4 0 0 0-8.05 14.26L2.6 21.4l4.66-1.32A9.4 9.4 0 1 0 12 2.6zm0 1.7a7.7 7.7 0 1 1-3.95 14.3l-.28-.16-2.9.82.8-2.83-.17-.29A7.7 7.7 0 0 1 12 4.3z"/><path d="M17.6 14.3c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.6-.9-2.19-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.71 2-1.4.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.56-.35z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.8 10.7 15.2 6.8M8.8 13.3l6.4 3.9"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3.4" width="14" height="14.2" rx="3.2"/><path d="M5 11h14"/><path d="M8.6 20.6l1.6-3M15.4 20.6l-1.6-3"/><path d="M9 13.6h.01M15 13.6h.01"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M12 6.6l1.9-1.7M12 6.6l-1.9-1.7M12 17.4l1.9 1.7M12 17.4l-1.9 1.7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 0 16.8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4.5v13M7 17.5l-2.6-2.6M7 17.5l2.6-2.6"/><path d="M17 19.5v-13M17 6.5l-2.6 2.6M17 6.5l2.6 2.6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 1.9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 20.8s6.6-5.4 6.6-10.4A6.6 6.6 0 1 0 5.4 10.4C5.4 15.4 12 20.8 12 20.8z"/><circle cx="12" cy="10.2" r="2.1"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.4 3.8L7.9 20.2M16.1 3.8l-1.5 16.4M4.2 8.6h15.6M3.8 15.4h15.6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><path d="M16 16l4.4 4.4"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M12 21V3"/><path d="M12 4.6h5.4l2.1 2.5-2.1 2.5H12z"/><path d="M12 12.4H6.6L4.5 14.9l2.1 2.5H12z"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 9.2l4-4 4 4M8 14.8l4 4 4-4"/></symbol>
+<symbol id="i-stops" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.4"/><circle cx="18" cy="17.5" r="2.4"/><path d="M8.4 6.5h5.1a3 3 0 0 1 3 3v4.9"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+<symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 20.2v-3.4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3.4"/><path d="M9 14.8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2v8.6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5"/></symbol>
+</defs></svg>
+<div class="top">
+  <input type="date" id="dayPick" style="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;border:0;padding:0;z-index:-1;pointer-events:none">
+  <div class="brand"><span class="emblem"><span class="bico"><svg class="ico"><use href="#i-train"/></svg></span><span id="tBrand">قطارات مصر</span></span><span class="hright"><span class="clock"><svg class="ico"><use href="#i-clock"/></svg><span id="clockTxt">--:--</span></span><span class="clock dayp" id="dayTxt">—</span><span class="clock dayp reset" id="dayReset" style="display:none">اليوم</span><button class="gear tbtn" id="themeBtn" aria-label="المظهر" title="المظهر"><svg class="ico"><use id="themeIco" href="#i-sun"/></svg></button><button class="gear" id="gear" aria-label="الإعدادات"><svg class="ico"><use href="#i-gear"/></svg></button></span></div>
+  <h1 id="bigTitle">مواعيد قطارات سكك حديد مصر اليوم</h1>
+  <div class="sub" id="summary"></div>
+</div>
+
+<div class="searchcard">
+  <div class="tabs">
+    <button class="tab on" id="tabSt"><svg class="ico"><use href="#i-pin"/></svg><span id="tTabSt">بحث بالمحطة</span></button>
+    <button class="tab" id="tabNo"><svg class="ico"><use href="#i-hash"/></svg><span id="tTabNo">رقم القطار</span></button>
+  </div>
+  <div id="stMode">
+    <div class="flds">
+      <button class="swapbtn" id="swap"><svg class="ico"><use href="#i-swap"/></svg></button>
+      <div class="vrail"><span class="vd o"></span><span class="vl"></span><span class="vd f"></span></div>
+      <div class="fldcol">
+        <div class="fld" id="fromWrap">
+          <span id="tLblFrom">منين؟</span>
+          <input id="fromInput" autocomplete="off" spellcheck="false" placeholder="اختار محطة">
+          <svg class="chev"><use href="#i-chev"/></svg>
+          <div class="dd" id="fromDD"></div>
+        </div>
+        <div class="fld" id="toWrap">
+          <span id="tLblTo">رايح فين؟</span>
+          <input id="toInput" autocomplete="off" spellcheck="false" placeholder="اختار محطة">
+          <svg class="chev"><use href="#i-chev"/></svg>
+          <div class="dd" id="toDD"></div>
+        </div>
+      </div>
+    </div>
+    <button class="gobtn" id="goBtn"><span id="tGo">بحث</span></button>
+  </div>
+  <div id="noMode" style="display:none">
+    <input id="noInput" class="noinput" placeholder="اكتب رقم القطار، مثال 980" inputmode="numeric">
+    <button class="gobtn" id="goNo"><span id="tGoNo">اعرض القطار</span></button>
+  </div>
+</div>
+
+<div class="tiles">
+  <button class="tile" id="tileFare"><span class="tic"><svg class="ico"><use href="#i-seat"/></svg></span><span class="lb" id="tTileFare">حاسبة التذاكر</span></button>
+  <button class="tile" id="tileAll"><span class="tic"><svg class="ico"><use href="#i-train"/></svg></span><span class="lb" id="tTileAll">كل القطارات</span></button>
+</div>
+
+<div class="next" id="nextCard">
+  <div class="head"><span class="lbl"><span class="dot"></span><svg class="ico"><use href="#i-clock"/></svg> <span id="tNext">أقرب موعد</span></span><span class="cd" id="nextCd">—</span></div>
+  <div id="nextBody"></div>
+</div>
+
+<div class="wrap">
+  <div class="sec" id="secTitle">جدول المواعيد</div>
+  <div class="bar">
+    <span id="countLbl">—</span>
+    <span class="acts">
+      <button class="btn" id="sortBtn"><svg class="ico"><use href="#i-sort"/></svg>ترتيب: القيام</button>
+    </span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="foot" id="tFoot">المواعيد من تطبيق «سكك حديد مصر». راجعها على ١٦٦١ قبل السفر.</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="setSheet">
+  <button class="x" id="closeSet"><svg class="ico"><use href="#i-close"/></svg></button>
+  <div class="grabwrap" id="grabSet"><div class="grab"></div></div>
+  <h3 id="tSetTitle">الإعدادات</h3>
+  <div class="srow"><span class="slbl" id="tTheme">المظهر</span>
+    <div class="seg" id="segTheme"><button data-v="auto" id="tThAuto">تلقائي</button><button data-v="light" id="tThLight">نهاري</button><button data-v="dark" id="tThDark">ليلي</button></div>
+  </div>
+  <div class="srow"><span class="slbl" id="tClock">نوع الساعة</span>
+    <div class="seg" id="segClock"><button data-v="24" id="tC24">٢٤ ساعة</button><button data-v="12" id="tC12">١٢ ساعة</button></div>
+  </div>
+  <div class="srow"><span class="slbl" id="tAccent">لون التطبيق</span>
+    <div class="sws" id="sws">
+      <button class="sw" data-a="indigo" style="background:#4a5578" aria-label="كحلي"></button>
+      <button class="sw" data-a="green" style="background:#0f7a5f" aria-label="أخضر"></button>
+      <button class="sw" data-a="blue" style="background:#1d5fa8" aria-label="أزرق"></button>
+      <button class="sw" data-a="teal" style="background:#0d6f76" aria-label="تركواز"></button>
+      <button class="sw" data-a="purple" style="background:#5a3fa0" aria-label="بنفسجي"></button>
+      <button class="sw" data-a="amber" style="background:#a85a10" aria-label="عسلي"></button>
+      <button class="sw" data-a="red" style="background:#9b2c2c" aria-label="أحمر"></button>
+    </div>
+  </div>
+  <div class="srow"><span class="slbl" id="tLang">اللغة</span>
+    <div class="seg" id="segLang"><button data-v="ar" id="tLangAr">عربي</button><button data-v="en" id="tLangEn">English</button></div>
+  </div>
+  <div class="srow"><span class="slbl" id="tKeep">احفظ آخر بحث</span>
+    <div class="seg" id="segKeep"><button data-v="1" id="tKeepOn">نعم</button><button data-v="0" id="tKeepOff">لا</button></div>
+  </div>
+  <div class="srow"><span class="slbl" id="tContact">رقم التواصل</span>
+    <div class="crow"><input id="waInput" type="tel" inputmode="tel" dir="ltr" maxlength="15" placeholder="201234567890" autocomplete="off"><button id="waSave" type="button">حفظ</button><button id="waClear" type="button" class="ghost" hidden>مسح</button></div>
+    <p class="sfoot" id="tContactNote">لو الرقم فاضي، كارت «تواصل» مش بيظهر.</p>
+  </div>
+  <div class="srow"><span class="sfoot" id="tSaved">الإعدادات بتتحفظ على الجهاز.</span></div>
+  <div class="srow">
+    <p class="credit" id="tCredit">تصميم التطبيق: <span class="cname">المهندس شاهر صفوت</span></p>
+    <div class="ctiles">
+      <button type="button" class="ctile" id="contact-wa" aria-label="تواصل على واتساب">
+        <span class="cgl"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+        <span class="clbl" id="tWa">تواصل</span>
+      </button>
+      <button type="button" class="ctile" id="do-share-app" aria-label="مشاركة التطبيق">
+        <span class="cgl"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></span>
+        <span class="clbl" id="tShare">مشاركة التطبيق</span>
+      </button>
+    </div>
+    <p class="cerr" id="shareErr" hidden></p>
+    <p class="cnote" id="tNote">اللي هيستلم ملف التطبيق لازم يسمح للموبايل بتاعه إنه يثبّت تطبيقات من خارج المتجر قبل ما يفتحه.</p>
+  </div>
+</div>
+<div class="sheet" id="tsheet">
+  <button class="x" id="closeT"><svg class="ico"><use href="#i-close"/></svg></button>
+  <div class="grabwrap" id="grabT"><div class="grab"></div></div>
+  <h3 id="tTitle">محطات القطار</h3>
+  <ul id="tList"></ul>
+</div>
+
+<div class="sheet" id="fareSheet">
+  <button class="x" id="closeFare"><svg class="ico"><use href="#i-close"/></svg></button>
+  <div class="grabwrap" id="grabFare"><div class="grab"></div></div>
+  <h3 id="tFareTitle">حاسبة التذاكر</h3>
+  <div class="farebody">
+    <div class="flds2">
+      <div class="fld"><span id="tFfLbl">محطة القيام</span><input id="ffInput" readonly autocomplete="off"></div>
+      <div class="fld"><span id="tFtLbl">محطة الوصول</span><input id="ftInput" readonly autocomplete="off"></div>
+    </div>
+    <div id="fareOut"></div>
+  </div>
+</div>
+<div class="sheet" id="allSheet">
+  <button class="x" id="closeAll"><svg class="ico"><use href="#i-close"/></svg></button>
+  <div class="grabwrap" id="grabAll"><div class="grab"></div></div>
+  <h3 id="tAllTitle">كل القطارات</h3>
+  <div class="allsearch"><input id="allInput" placeholder="دوّر برقم القطار أو محطة" autocomplete="off" spellcheck="false"></div>
+  <ul id="allList"></ul>
+</div>
+<div class="fullpick" id="fpick">
+  <div class="fphead"><button class="fpback" id="fpBack"><svg class="ico"><use href="#i-close"/></svg></button><b id="fpTitle">اختار محطة</b><span style="width:34px"></span></div>
+  <div class="fpsearch"><input id="fpInput" placeholder="دوّر على محطة" autocomplete="off" spellcheck="false"></div>
+  <ul id="pList"></ul>
+</div>
+
+<script src="st-en.js"></script>
+<script src="fares.js"></script>
+<script src="train-stops.js"></script>
+<script src="days.js"></script>
+<script>
+(function(){
+  "use strict";
+  var NAMES=[], SEEN={};
+  (window.TRAIN_STOPS||[]).forEach(function(t){ t.stops.forEach(function(st){ if(!SEEN[st[0]]){SEEN[st[0]]=1;NAMES.push(st[0]);} }); });
+  NAMES.sort(function(a,b){return a.localeCompare(b,"ar");});
+  var from="", to="";
+  try{ from=localStorage.getItem("tt_from")||""; to=localStorage.getItem("tt_to")||""; }catch(e){}
+  function savePair(){ if(!KEEP) return; try{ localStorage.setItem("tt_from",from); localStorage.setItem("tt_to",to); }catch(e){} }
+  var sortMode="dep", filter="all", selDate=null;
+  var KEEP=lsGet("tt_keep","1")==="1";
+
+  var META={
+    "روسي":        {type:"روسي",        ac:false, cls:"ثالثة تهوية"},
+    "مكيف روسي":   {type:"روسي مكيف",   ac:true,  cls:"ثالثة مكيفة"},
+    "اسباني مطور": {type:"مكيف اسباني", ac:true,  cls:"ثانية مكيفة"},
+    "VIP":         {type:"VIP",         ac:true,  cls:"ثانية مكيفة"}
+  };
+  function metaOf(cls){
+    if(cls.indexOf("VIP")>-1) return META["VIP"];
+    if(cls.indexOf("مكيف")>-1) return META["مكيف روسي"];
+    if(cls.indexOf("اسباني")>-1||cls.indexOf("اسبانى")>-1) return META["اسباني مطور"];
+    return META["روسي"];
+  }
+  function ico(n){return '<svg class="ico"><use href="#i-'+n+'"/></svg>';}
+  function money(v){ return String(v); }
+  function fareOf(t){
+    var F=(window.FARES||{})[from+"|"+to];
+    if(!F) return {};
+    var o=(F.ov&&F.ov[String(t.n)])||null, b=F.base||{};
+    var p=(o&&o[t.meta.cls])||b[t.meta.cls]||null, p2=null;
+    if(t.meta.type==="VIP"||t.meta.type==="مكيف اسباني"){ p2=(o&&o["أولى مكيفة"])||b["أولى مكيفة"]||null; }
+    return {p:p,p2:p2};
+  }
+  function toMin(t){var p=t.split(":");return (+p[0])*60+(+p[1]);}
+
+  var ARD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  var ARM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var END=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var DAYSHORT=["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"];
+  var ENM=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function maskOf(n){ return (window.TRAIN_DAYS||{})[String(n)] || "1111111"; }
+  function runsToday(n){ return maskOf(n).charAt(new Date().getDay())==="1"; }
+  function mod7(x){ return ((x%7)+7)%7; }
+  function baseDow(){ return selDate ? new Date(selDate+"T12:00:00").getDay() : new Date().getDay(); }
+  function baseNow(){ return selDate ? -1 : nowMin(); }
+  function runsOn(n,sh){ return maskOf(n).charAt(mod7(baseDow()-(sh||0)))=="1"; }
+  function runsText(n,sh){
+    var m=maskOf(n), out=[];
+    for(var i=0;i<7;i++){ if(m.charAt(mod7(i-(sh||0)))=="1") out.push(L(DAYSHORT[i],END[i])); }
+    if(out.length===7) return "";
+    var t=out[0];
+    for(var k=1;k<out.length;k++){ t+=" و"+out[k]; }
+    return t;
+  }
+  function nextDepOffset(t){
+    var m=maskOf(t.n), dep=toMin(t.dep), nm=baseNow(), dow=baseDow(), sh=t.shift||0;
+    for(var k=0;k<8;k++){
+      var d=mod7(dow+k-sh);
+      if(m.charAt(d)!=="1") continue;
+      if(k===0 && dep<nm) continue;
+      return k*1440+dep-nm;
+    }
+    return 999999;
+  }
+  function dayTitleWord(){
+    if(!selDate) return L("اليوم","today");
+    var d=new Date(selDate+"T12:00:00");
+    return LANG==="en" ? (END[d.getDay()]+" "+d.getDate()+" "+ENM[d.getMonth()]) : (ARD[d.getDay()]+" "+ar(d.getDate())+" "+ARM[d.getMonth()]);
+  }
+  function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes();}
+  function fmtDur(m){var h=Math.floor(m/60),r=m%60;var s="";
+    if(LANG==="en"){ if(h)s+=h+"h "; if(r||!h)s+=r+"m"; return s.trim(); }
+    if(h)s+=h+" س ";if(r||!h)s+="و"+r+" د";return s.trim();}
+  function ar(n){return String(n);}
+  var THEME="auto", H24=false, LANG="ar", ACCENT="indigo";
+  var SORTNAME={dep:"القيام",fast:"الأسرع",stops:"أقل وقفات"};
+  var CLSEN={"ثالثة تهوية":"3rd (fan)","ثالثة مكيفة":"3rd AC","ثانية مكيفة":"2nd AC","أولى مكيفة":"1st AC"};
+  var TYEN={"روسي":"3rd (fan)","روسي مكيف":"3rd AC","مكيف اسباني":"2nd AC","VIP":"VIP"};
+  function CN(c){ return LANG==="en" ? (CLSEN[c]||c) : c; }
+  function MT(m){ return LANG==="en" ? (TYEN[m.type]||m.type) : m.type; }
+  function L(a,e){ return LANG==="en"?e:a; }
+  function S(n){ return LANG==="en" ? ((window.ST_EN||{})[n]||n) : n; }
+  var T={
+    tabSt:["بحث بالمحطة","By station"], tabNo:["رقم القطار","Train no."],
+    lblFrom:["منين؟","From?"], lblTo:["رايح فين؟","To?"],
+    go:["بحث","Search"], goNo:["اعرض القطار","Show train"],
+    gear:["الإعدادات","Settings"],
+    next:["أقرب موعد","Next departure"], setTitle:["الإعدادات","Settings"],
+    theme:["المظهر","Appearance"], thAuto:["تلقائي","Auto"], thLight:["نهاري","Day"], thDark:["ليلي","Night"],
+    clock:["نوع الساعة","Clock"], c24:["٢٤ ساعة","24-hour"], c12:["١٢ ساعة","12-hour"],
+    accent:["لون التطبيق","App colour"], lang:["اللغة","Language"], saved:["الإعدادات بتتحفظ على الجهاز.","Settings are saved on this device."],
+    brand:["قطارات مصر","Egypt Trains"],
+    tileFare:["حاسبة التذاكر","Fare calculator"], tileAll:["كل القطارات","All trains"],
+    fareTitle:["حاسبة التذاكر","Fare calculator"], allTitle:["كل القطارات","All trains"],
+    ffLbl:["محطة القيام","From station"], ftLbl:["محطة الوصول","To station"],
+    keep:["احفظ آخر بحث","Remember last search"], keepOn:["نعم","On"], keepOff:["لا","Off"],
+    wa:["تواصل","Contact"], shareApp:["مشاركة التطبيق","Share app"],
+    contact:["رقم التواصل","Contact number"], contactNote:["لو الرقم فاضي، كارت «تواصل» مش بيظهر.","Leave it empty and the contact tile is hidden."],
+    waSave:["حفظ","Save"], waClear:["مسح","Clear"],
+    note:["اللي هيستلم ملف التطبيق لازم يسمح للموبايل بتاعه إنه يثبّت تطبيقات من خارج المتجر قبل ما يفتحه.","Whoever receives the app file must allow installs from outside the store before opening it."],
+    credit:["تصميم التطبيق: ","Designed by "], creditName:["المهندس شاهر صفوت","Eng. Shaher Safwat"]
+  };
+  var TID={tabSt:"tTabSt",tabNo:"tTabNo",lblFrom:"tLblFrom",lblTo:"tLblTo",go:"tGo",goNo:"tGoNo",
+    next:"tNext",setTitle:"tSetTitle",theme:"tTheme",thAuto:"tThAuto",thLight:"tThLight",thDark:"tThDark",
+    clock:"tClock",c24:"tC24",c12:"tC12",accent:"tAccent",lang:"tLang",saved:"tSaved",brand:"tBrand",
+    gear:"tGear",tileFare:"tTileFare",tileAll:"tTileAll",fareTitle:"tFareTitle",allTitle:"tAllTitle",ffLbl:"tFfLbl",ftLbl:"tFtLbl",
+    keep:"tKeep",keepOn:"tKeepOn",keepOff:"tKeepOff",wa:"tWa",shareApp:"tShare",note:"tNote",
+    contact:"tContact",contactNote:"tContactNote",waSave:"waSave",waClear:"waClear"};
+  function applyLang(){
+    document.documentElement.lang = LANG==="en"?"en":"ar";
+    document.documentElement.dir  = LANG==="en"?"ltr":"rtl";
+    for(var k in TID){ var el=document.getElementById(TID[k]); if(el) el.textContent=T[k][LANG==="en"?1:0]; }
+    var ni=document.getElementById("noInput");
+    if(ni) ni.placeholder=L("اكتب رقم القطار، مثال 980","Train number, e.g. 980");
+    var ai=document.getElementById("allInput");
+    if(ai) ai.placeholder=L("دوّر برقم القطار أو محطة","Search by train number or station");
+    var pi=document.getElementById("fpInput");
+    if(pi) pi.placeholder=L("دوّر على محطة","Search a station");
+    var ft=document.getElementById("tFoot");
+    if(ft) ft.innerHTML=L("المواعيد من تطبيق «سكك حديد مصر». راجعها على ١٦٦١ قبل السفر.",
+      "Times from the Egyptian National Railways app. Double-check on 1661 before you travel.");
+    syncThemeBtn();
+    var sb=document.getElementById("sortBtn");
+    SORTNAME={dep:L("القيام","departure"),fast:L("الأسرع","fastest"),stops:L("أقل وقفات","fewest stops")};
+    if(sb) sb.innerHTML=ico("sort")+L("ترتيب: ","Sort: ")+SORTNAME[sortMode];
+    var cr=document.getElementById("tCredit");
+    if(cr) cr.innerHTML=T.credit[LANG==="en"?1:0]+'<span class="cname">'+T.creditName[LANG==="en"?1:0]+'</span>';
+    var wab=document.getElementById("contact-wa");
+    if(wab) wab.setAttribute("aria-label",L("تواصل على واتساب","Contact on WhatsApp"));
+    var shb=document.getElementById("do-share-app");
+    if(shb) shb.setAttribute("aria-label",T.shareApp[LANG==="en"?1:0]);
+  }
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function pad2(n){return ("0"+n).slice(-2);}
+  function applyAccent(){ document.documentElement.setAttribute("data-accent",ACCENT||"indigo"); }
+  function applyTheme(){
+    var t=THEME;
+    if(t==="auto"){
+      var dark=false;
+      try{ dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){}
+      t=dark?"dark":"light";
+    }
+    document.documentElement.setAttribute("data-theme",t);
+  }
+  var THEME_SEQ=["light","dark","auto"];
+  function themeLabel(t){ return t==="dark"?L("ليلي","Night"):(t==="light"?L("نهاري","Day"):L("تلقائي حسب النظام","Auto (system)")); }
+  function syncThemeBtn(){
+    var u=document.getElementById("themeIco"), b=document.getElementById("themeBtn");
+    if(u) u.setAttribute("href", THEME==="dark"?"#i-moon":(THEME==="light"?"#i-sun":"#i-auto"));
+    if(b){ var lab=L("المظهر: ","Theme: ")+themeLabel(THEME); b.setAttribute("aria-label",lab); b.setAttribute("title",lab); }
+  }
+  function hhmm(t){
+    var p=t.split(":"),h=+p[0],m=p[1];
+    if(H24) return pad2(h)+":"+m;
+    var s=h<12?L("ص","AM"):L("م","PM"),h12=h%12;if(h12===0)h12=12;
+    return ar(h12+":"+m)+" "+s;
+  }
+
+  function rowsFor(fn,tn){
+    var out=[];
+    (window.TRAIN_STOPS||[]).forEach(function(t){
+      var i=-1,j=-1;
+      for(var k=0;k<t.stops.length;k++){
+        if(t.stops[k][0]===fn && i<0) i=k;
+        if(t.stops[k][0]===tn && i>=0 && j<0) j=k;
+      }
+      if(i<0||j<0) return;
+      var dep=t.stops[i][1], arr=t.stops[j][2]||t.stops[j][1];
+      if(!dep||!arr) return;
+      var d=(toMin(arr)-toMin(dep)+1440)%1440;
+      var mt=metaOf(t.cls), cr=0;
+      for(var k=1;k<=i;k++){ if(toMin(t.stops[k][1])<toMin(t.stops[k-1][1])) cr++; }
+      out.push({n:t.n, cls:t.cls, meta:mt, dep:dep, arr:arr, mins:d, shift:cr,
+                nextDay:toMin(arr)<toMin(dep), segStops:j-i, stops:t.stops, i:i, j:j});
+    });
+    return out;
+  }
+  function rows(){ return rowsFor(from,to); }
+
+  function sorted(arr){
+    var a=arr.slice();
+    if(sortMode==="fast") a.sort(function(x,y){return x.mins-y.mins;});
+    else if(sortMode==="cheap") a.sort(function(x,y){return (x.meta.price||9999)-(y.meta.price||9999);});
+    else if(sortMode==="stops") a.sort(function(x,y){return x.segStops-y.segStops;});
+    else a.sort(function(x,y){return nextDepOffset(x)-nextDepOffset(y);});
+    return a;
+  }
+
+  function nextTrain(arr){
+    var best=null,bo=1e9;
+    for(var i=0;i<arr.length;i++){ var o=nextDepOffset(arr[i]); if(o<bo){bo=o;best=arr[i];} }
+    return best||arr[0]||null;
+  }
+
+  function isMainPair(){ return (from==="البلينا"&&to==="ادفو")||(from==="ادفو"&&to==="البلينا"); }
+
+  var lastNext=null;
+  function renderNext(arr){
+    var t=nextTrain(arr); lastNext=t;
+    var body=document.getElementById("nextBody"), cd=document.getElementById("nextCd");
+    if(!t){
+      cd.style.display="none";
+      body.innerHTML='<div class="empty" style="padding:14px 6px;box-shadow:none">'+ico("search")+'<div>'+L("مفيش قطارات","No trains")+'</div></div>';
+      return;
+    }
+    if(selDate){ cd.style.display="none"; }
+    else { var d=(toMin(t.dep)-nowMin()+1440)%1440;
+      cd.style.display=""; cd.textContent=L("بعد "+fmtDur(d), "in "+fmtDur(d)); }
+    body.innerHTML=cardInner(t, selDate?-1:nowMin());
+    var cf=body.querySelector(".cfoot");
+    if(cf && runsOn(t.n,t.shift)) cf.appendChild(bellEl(t));
+  }
+
+  function renderSummary(arr){
+    var el=document.getElementById("summary");
+    if(!arr.length){ el.textContent=L("مفيش قطارات على الاتجاه ده.","No trains on this route."); return; }
+    var a=sorted(arr);
+    var first=a[0], last=a[a.length-1];
+    var fastest=a.slice().sort(function(x,y){return x.mins-y.mins;})[0];
+    el.innerHTML=ar(a.length)+L(' قطار يوميا · أسرعها ',' trains a day · fastest ')+ar(fastest.n)+L(' في ',' in ')+fmtDur(fastest.mins);
+  }
+
+  function icon(t){
+    var ty=t.meta.type,k="",nm="train";
+    if(ty==="VIP"){k="vip";nm="star";}
+    else if(ty==="روسي مكيف"){k="ac";nm="snow";}
+    else if(ty==="مكيف اسباني"){k="fast";nm="train";}
+    return '<div class="ic '+k+'">'+ico(nm)+'</div>';
+  }
+
+  function cardInner(t, now){
+    var off=!runsOn(t.n,t.shift);
+    var runs=runsText(t.n,t.shift);
+    var note = t.n===164 ? "اكسبريس مراكز حتى القاهرة · اكسبريس محافظات حتى أسيوط" :
+               t.n===1014 ? "اكسبريس مراكز" : "";
+    return '<div class="crow"><div class="cno">'+icon(t)+'<b>'+L("قطار ","Train ")+ar(t.n)+'</b><i>'+MT(t.meta)+'</i></div>'+
+      '<span class="pill">'+L("الوقفات: ","Stops: ")+ar(t.segStops)+'</span>'+'</div>'+
+      (runs?'<div class="dl'+(off?" off":"")+'"><span class="dt"></span><span>'+L(off?(selDate?"لا يعمل "+L(DAYSHORT[baseDow()],END[baseDow()]):"لا يعمل اليوم"):"يعمل اليوم", off?(selDate?"Not running "+END[baseDow()]:"Not today"):"Runs today")+' · '+runs+'</span></div>':'')+
+      (note?'<div class="note">'+note+'</div>':'')+
+      '<div class="rline2">'+
+        '<div class="col"><span class="lbl">'+L("القيام","Departs")+'</span><b>'+hhmm(t.dep)+'</b><span class="stn">'+S(from)+'</span></div>'+
+        '<div class="mid2"><div class="dur">'+(isMainPair()?ar(258)+L(" كم · "," km · "):'')+fmtDur(t.mins)+'</div>'+
+          '<div class="rail"><span class="d"></span><span class="l"></span><span class="d2"></span></div></div>'+
+        '<div class="col end"><span class="lbl">'+L("الوصول","Arrives")+'</span><b>'+hhmm(t.arr)+'</b><span class="stn">'+S(to)+'</span></div>'+
+      '</div>'+
+      '<div class="cfoot">'+fareChips(t)+'</div>';
+  }
+  function card(t, nx, now){
+    var el=document.createElement("div");
+    var off=!runsOn(t.n,t.shift);
+    el.className="card"+(t===nx?" now":"")+((toMin(t.dep)<now)?" past":"")+(off?" offday":"");
+    el.innerHTML=cardInner(t,now);
+    var cf=el.querySelector(".cfoot"); if(cf && !off) cf.appendChild(bellEl(t));
+    el.addEventListener("click",function(){ openTrain(t); });
+    return el;
+  }
+
+  function fareChips(t){
+    var f=fareOf(t);
+    var h='<span class="price">'+(f.p? '<b>'+money(f.p)+L(' ج.م',' EGP')+'</b> · '+CN(t.meta.cls) : ico("seat")+CN(t.meta.cls))+'</span>';
+    if(f.p2) h+='<span class="price alt">'+ico("seat")+L('أولى مكيفة','1st AC')+' · '+money(f.p2)+L(' ج.م',' EGP')+'</span>';
+    return h;
+  }
+
+
+  var ALK="tt_alarm";
+  function alarmGet(){ try{ return JSON.parse(localStorage.getItem(ALK)||"null"); }catch(e){ return null; } }
+  function alarmSet(o){ try{ if(o) localStorage.setItem(ALK,JSON.stringify(o)); else localStorage.removeItem(ALK); }catch(e){} }
+  function akey(t){ return t.n+"|"+from+"|"+to+"|"+t.dep; }
+  function depMillis(t){
+    var p=t.dep.split(":"), d=new Date();
+    d.setHours(+p[0],+p[1],0,0);
+    if(d.getTime()<Date.now()) d.setDate(d.getDate()+1);
+    return d.getTime();
+  }
+  function toast(msg){
+    var e=document.getElementById("ttToast");
+    if(!e){ e=document.createElement("div"); e.id="ttToast"; document.body.appendChild(e); }
+    e.textContent=msg; e.className="on";
+    clearTimeout(toast._t); toast._t=setTimeout(function(){ e.className=""; },2600);
+  }
+  function dropAlarm(){
+    var a=alarmGet();
+    if(a){ try{ if(window.AndroidAlarm) window.AndroidAlarm.cancel(a.k); }catch(e){} }
+    alarmSet(null);
+  }
+  var BELLSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+  function isOn(t){ var a=alarmGet(); return !!(a && a.k===akey(t) && a.at>Date.now()); }
+  function bellEl(t){
+    var b=document.createElement("span");
+    b.className="bell"+(isOn(t)?" on":"");
+    b.innerHTML=BELLSVG+'<span>'+L("تنبيه","Alert")+'</span>';
+    b.addEventListener("click",function(ev){ ev.stopPropagation(); toggleAlarm(t); });
+    return b;
+  }
+  function toggleAlarm(t){
+    if(isOn(t)){
+      dropAlarm(); toast(L("اتلغى التنبيه","Reminder cancelled")); render(); return;
+    }
+    var dep=depMillis(t), left=dep-Date.now();
+    var mins = left>25*60000?15:(left>8*60000?5:1);
+    var at=dep-mins*60000; if(at<Date.now()+20000) at=Date.now()+20000;
+    var k=akey(t);
+    var ttl=L("قطار ","Train ")+ar(t.n)+" · "+hhmm(t.dep);
+    var body=L("القطار بيقوم من ","Departs ")+S(from)+L(" بعد "," in ")+ar(mins)+L(" دقيقة"," min");
+    var ok=false;
+    try{ if(window.AndroidAlarm) ok=window.AndroidAlarm.set(k,ttl,body,at); }catch(e){ ok=false; }
+    if(!ok){ toast(L("التنبيه بيشتغل من تطبيق الموبايل بس","Reminders work in the phone app")); return; }
+    alarmSet({k:k,at:at,lbl:ttl});
+    toast(L("تنبيه واحد بس: هفكّرك قبل القيام بـ","One reminder: I'll alert you ")+ar(mins)+L(" دقيقة"," min before"));
+    render();
+  }
+  function renderChips(arr){
+    var box=document.getElementById("chips");
+    var groups={"all":"الكل","روسي":0,"روسي مكيف":0,"مكيف اسباني":0,"VIP":0};
+    arr.forEach(function(t){ if(groups[t.meta.type]!==undefined) groups[t.meta.type]++; });
+    box.innerHTML="";
+    Object.keys(groups).forEach(function(k){
+      if(k!=="all" && !groups[k]) return;
+      var b=document.createElement("button");
+      b.className="chip"+(filter===k?" on":"");
+      b.innerHTML='<span class="cdot" style="background:'+({all:"var(--accent)","روسي":"#4a615b","روسي مكيف":"#2a6d89","مكيف اسباني":"#0f7a5f",VIP:"#b4600f"}[k]||"#0f7a5f")+'"></span>'+(k==="all"?L("الكل","All"):(LANG==="en"?(TYEN[k]||k):k))+" ("+ar(k==="all"?arr.length:groups[k])+")";
+      b.addEventListener("click",function(){ filter=k; render(); });
+      box.appendChild(b);
+    });
+  }
+
+  function render(){
+    document.getElementById("fromInput").value=S(from);
+    document.getElementById("toInput").value=S(to);
+    var nc=document.getElementById("nextCard");
+    if(!from||!to){
+      nc.style.display="none";
+      document.getElementById("bigTitle").textContent="مواعيد القطارات اليوم";
+      document.getElementById("summary").textContent=L("اختار محطة القيام ومحطة الوصول.","Pick a departure and an arrival station.");
+      document.getElementById("secTitle").textContent=L("جدول المواعيد","Timetable");
+      document.getElementById("countLbl").innerHTML="";
+      document.getElementById("chips").innerHTML="";
+      document.getElementById("list").innerHTML='<div class="empty">'+ico("search")+"<div>"+L("اختار محطة القيام والوصول الأول","Choose your stations first")+"</div></div>";
+      return;
+    }
+    nc.style.display="";
+    var all=rows(), now=nowMin();
+    var pick=all.filter(function(t){ return filter==="all"||t.meta.type===filter; });
+    var on=pick.filter(function(t){ return runsOn(t.n,t.shift); });
+    renderNext(sorted(pick));
+    renderSummary(all);
+    document.getElementById("bigTitle").textContent=L("مواعيد قطارات "+S(from)+" إلى "+S(to)+" "+dayTitleWord(), "Trains from "+S(from)+" to "+S(to)+" "+dayTitleWord());
+    document.getElementById("secTitle").textContent=L("جدول مواعيد قطارات "+S(from)+" إلى "+S(to), "Timetable · "+S(from)+" → "+S(to));
+    var limN=all.filter(function(t){ return runsText(t.n,t.shift); }).length;
+    document.getElementById("countLbl").innerHTML="<b>"+ar(all.length)+"</b>"+L(" قطار يوميا"," trains a day")+(limN?L(" · "+ar(limN)+" مش بيشتغلوا كل يوم"," · "+ar(limN)+" not daily"):"");
+    renderChips(all);
+    var arr=sorted(all).filter(function(t){return filter==="all"||t.meta.type===filter;});
+    var nx=nextTrain(sorted(pick));
+    var list=document.getElementById("list");
+    list.innerHTML="";
+    if(!arr.length){ var e=document.createElement("div"); e.className="empty"; e.innerHTML=ico("search")+"<div>"+L("مفيش قطارات بالفلاتر ده","No trains with this filter")+"</div>"; list.appendChild(e); return; }
+    arr.forEach(function(t){ list.appendChild(card(t,nx,now)); });
+
+  }
+
+  /* ---- station autocomplete ---- */
+  var fromInput=document.getElementById("fromInput"), toInput=document.getElementById("toInput");
+  var fromDD=document.getElementById("fromDD"), toDD=document.getElementById("toDD");
+  function hideDD(){ fromDD.classList.remove("open"); toDD.classList.remove("open"); }
+  function showDD(which,q){
+    var dd = which==="from" ? fromDD : toDD;
+    var other = which==="from" ? to : from;
+    var items = NAMES.filter(function(n){ var d=S(n).toLowerCase(); var qq=(q||"").toLowerCase(); return n!==other && (!q || d.indexOf(qq)>-1 || n.indexOf(q)>-1); });
+    dd.innerHTML="";
+    if(!items.length){
+      var e=document.createElement("div"); e.className="none";
+      e.textContent=L("مفيش محطة بالاسم ده","No station with that name"); dd.appendChild(e);
+    }
+    items.forEach(function(n){
+      var d=document.createElement("div"); d.textContent=S(n);
+      d.addEventListener("mousedown",function(ev){ ev.preventDefault(); });
+      d.addEventListener("click",function(){
+        if(which==="from"){ if(n===to) to=from; from=n; } else { if(n===from) from=to; to=n; }
+        hideDD(); savePair(); render();
+      });
+      dd.appendChild(d);
+    });
+    dd.classList.add("open");
+  }
+  function wireField(which, inp){
+    inp.addEventListener("focus",function(){ inp.select(); showDD(which,""); });
+    inp.addEventListener("input",function(){ showDD(which, inp.value.trim()); });
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ hideDD(); inp.blur(); render(); } });
+    inp.addEventListener("blur",function(){ setTimeout(hideDD,200); });
+  }
+  wireField("from", fromInput);
+  wireField("to", toInput);
+
+  /* ---- stop sheet ---- */
+  var sheet=document.getElementById("tsheet"), scrim=document.getElementById("scrim");
+  var tTitle=document.getElementById("tTitle"), tList=document.getElementById("tList");
+  var pushed=false;
+  function showSheet(el){
+    el.classList.add("open"); scrim.classList.add("on");
+    document.documentElement.classList.add("locked"); document.body.classList.add("locked");
+    if(!pushed){ pushed=true; try{ history.pushState({sheet:1},""); }catch(e){} }
+  }
+  function hideSheets(){ sheet.classList.remove("open"); setSheet.classList.remove("open");
+    if(window.__fs) window.__fs.forEach(function(el){ if(el) el.classList.remove("open"); });
+    scrim.classList.remove("on");
+    document.documentElement.classList.remove("locked"); document.body.classList.remove("locked"); }
+  function closeSheet(){
+    hideSheets();
+    if(pushed){ pushed=false; try{ history.back(); }catch(e){} }
+  }
+  window.addEventListener("popstate",function(){ pushed=false; hideSheets(); });
+  document.getElementById("closeT").addEventListener("click",closeSheet);
+  document.getElementById("grabT").addEventListener("click",closeSheet);
+  scrim.addEventListener("click",closeSheet);
+
+  /* swipe down to close any sheet */
+  function attachDrag(el){
+    if(!el) return;
+    var startY=0, dy=0, dragging=false, t0=0;
+    function list(){ return el.querySelector("ul"); }
+    el.addEventListener("touchstart",function(e){
+      if(e.touches.length!==1||!el.classList.contains("open")) return;
+      var head = e.target.closest ? e.target.closest(".grabwrap,.x,h3") : null;
+      /* the settings sheet scrolls: only its header drags it down */
+      if(!head && el.id==="setSheet") return;
+      var u=list();
+      if(!head && u && u.scrollTop>0) return;
+      dragging=true; startY=e.touches[0].clientY; dy=0; t0=Date.now();
+      el.classList.add("dragging"); el.style.transform="";
+    },{passive:true});
+    el.addEventListener("touchmove",function(e){
+      if(!dragging) return;
+      var d=e.touches[0].clientY-startY;
+      dy=d>0?d:0;
+      el.style.transform="translateY("+dy+"px)";
+      if(dy>4&&e.cancelable) e.preventDefault();
+    },{passive:false});
+    function end(){
+      if(!dragging) return;
+      dragging=false;
+      var v=dy/Math.max(1,Date.now()-t0);
+      el.classList.remove("dragging");
+      el.style.transform="";
+      if(dy>90||v>0.55){ requestAnimationFrame(function(){ closeSheet(); }); }
+    }
+    el.addEventListener("touchend",end);
+    el.addEventListener("touchcancel",end);
+  }
+
+  function openTrain(t){
+    var seg=(t.j>t.i);
+    var a=seg?t.i:0, b=seg?t.j:t.stops.length-1;
+    tTitle.textContent = seg ? (L("قطار ","Train ")+ar(t.n)+" · "+S(t.stops[a][0])+" → "+S(t.stops[b][0])) : (L("قطار ","Train ")+ar(t.n)+" · "+MT(t.meta));
+    tList.innerHTML="";
+    if(seg){
+      var head=document.createElement("li"); head.className="seghead";
+      var f=fareOf(t);
+      head.innerHTML='<span>'+ar(b-a)+L(' محطة · ',' stops · ')+fmtDur(t.mins)+'</span><span class="shp">'+
+        (f.p? (CN(t.meta.cls)+' · '+money(f.p)+L(' ج.م',' EGP')) : CN(t.meta.cls))+'</span>';
+      tList.appendChild(head);
+    }
+    t.stops.slice(a,b+1).forEach(function(st,k){
+      var idx=k+a;
+      var li=document.createElement("li"); li.className="stop";
+      var hit=(idx===t.i||idx===t.j);
+      if(hit) li.className+=" on";
+      var w=document.createElement("div"); w.className="wrap2";
+      var d=document.createElement("span"); d.className="dot";
+      var nm=document.createElement("span"); nm.className="sn"; nm.textContent=S(st[0]);
+      w.appendChild(d); w.appendChild(nm);
+      var tm=document.createElement("span"); tm.className="st"; tm.textContent=st[1]?ar(st[1]):"—";
+      li.appendChild(w); li.appendChild(tm);
+      if(idx===t.i) li.setAttribute("data-board","1");
+      tList.appendChild(li);
+    });
+    if(seg){ var tail=document.createElement("li"); tail.className="seghead";
+      tail.innerHTML='<span>'+L('الوصول ','Arrive ')+hhmm(t.stops[b][2]||t.stops[b][1])+'</span><span>'+L('القيام ','Depart ')+hhmm(t.stops[a][1])+'</span>';
+      tList.appendChild(tail); }
+    showSheet(sheet);
+    setTimeout(function(){
+      var b=tList.querySelector("[data-board]");
+      if(b) tList.scrollTop=Math.max(0,b.offsetTop-tList.offsetTop-90);
+    },60);
+  }
+
+  /* ---- settings ---- */
+  var setSheet=document.getElementById("setSheet");
+  var segTheme=document.getElementById("segTheme"), segClock=document.getElementById("segClock");
+  function markSeg(){
+    Array.prototype.forEach.call(segTheme.children,function(b){ b.classList.toggle("on",b.getAttribute("data-v")===THEME); });
+    Array.prototype.forEach.call(segClock.children,function(b){ b.classList.toggle("on",b.getAttribute("data-v")===(H24?"24":"12")); });
+  }
+  Array.prototype.forEach.call(segTheme.children,function(b){
+    b.addEventListener("click",function(){ THEME=b.getAttribute("data-v"); lsSet("tt_theme",THEME); applyTheme(); markSeg(); syncThemeBtn(); });
+  });
+  var segLang=document.getElementById("segLang");
+  function markLang(){ Array.prototype.forEach.call(segLang.children,function(b){ b.classList.toggle("on",b.getAttribute("data-v")===LANG); }); }
+  Array.prototype.forEach.call(segLang.children,function(b){
+    b.addEventListener("click",function(){
+      LANG=b.getAttribute("data-v"); lsSet("tt_lang",LANG);
+      applyLang(); markLang(); markSeg(); markKeep(); render(); tick();
+    });
+  });
+  var sws=document.getElementById("sws");
+  function markAccent(){ if(!sws) return; Array.prototype.forEach.call(sws.children,function(b){ b.classList.toggle("on",b.getAttribute("data-a")===(ACCENT||"indigo")); }); }
+  if(sws) Array.prototype.forEach.call(sws.children,function(b){
+    b.addEventListener("click",function(){ ACCENT=b.getAttribute("data-a"); lsSet("tt_accent",ACCENT); applyAccent(); markAccent(); });
+  });
+  markAccent();
+  var segKeep=document.getElementById("segKeep");
+  function markKeep(){ if(!segKeep) return; Array.prototype.forEach.call(segKeep.children,function(b){ b.classList.toggle("on",b.getAttribute("data-v")===(KEEP?"1":"0")); }); }
+  if(segKeep) Array.prototype.forEach.call(segKeep.children,function(b){
+    b.addEventListener("click",function(){
+      KEEP=b.getAttribute("data-v")==="1"; lsSet("tt_keep",KEEP?"1":"0"); markKeep();
+      if(!KEEP){ try{ localStorage.removeItem("tt_from"); localStorage.removeItem("tt_to"); }catch(e){} }
+      else savePair();
+      toast(L(KEEP?"هحفظ آخر بحث":"مش هحفظ آخر بحث", KEEP?"Last search will be saved":"Last search won't be saved"));
+    });
+  });
+  markKeep();
+  Array.prototype.forEach.call(segClock.children,function(b){
+    b.addEventListener("click",function(){
+      H24=b.getAttribute("data-v")==="24"; lsSet("tt_clock",H24?"24":"12");
+      markSeg(); tick(); render();
+    });
+  });
+  document.getElementById("nextCard").addEventListener("click",function(){ if(lastNext) openTrain(lastNext); });
+  var themeBtn=document.getElementById("themeBtn");
+  if(themeBtn) themeBtn.addEventListener("click",function(){
+    var i=THEME_SEQ.indexOf(THEME); if(i<0) i=0;
+    THEME=THEME_SEQ[(i+1)%THEME_SEQ.length];
+    lsSet("tt_theme",THEME); applyTheme(); markSeg(); syncThemeBtn(); toast(themeLabel(THEME));
+  });
+  document.getElementById("gear").addEventListener("click",function(){ markSeg(); markLang(); showSheet(setSheet); });
+  document.getElementById("closeSet").addEventListener("click",closeSheet);
+  document.getElementById("grabSet").addEventListener("click",closeSheet);
+  try{
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){ if(THEME==="auto") applyTheme(); });
+  }catch(e){}
+
+  /* ---- واتساب ومشاركة ملف التطبيق ---- */
+  var APP_VER="10.5";
+  var SHARE_NAME="EgyptTrains-"+APP_VER+".apk";
+  var WA_NUM=lsGet("tt_contact","");
+  function shareErrShow(msg){
+    var e=document.getElementById("shareErr");
+    if(!e) return;
+    if(!msg){ e.hidden=true; e.textContent=""; return; }
+    e.hidden=false; e.textContent=msg;
+  }
+  function restoreShareErr(){
+    var v=""; try{ v=localStorage.getItem("tt_share_err")||""; }catch(e){}
+    shareErrShow(v);
+  }
+  function contactWhatsApp(){
+    if(!WA_NUM) return;
+    var url="https://wa.me/"+WA_NUM;
+    try{
+      var b=window.AndroidAlarm;
+      if(b && typeof b.openUrlPkg==="function"){
+        if(b.openUrlPkg(url,"com.whatsapp")) return;
+        if(b.openUrlPkg(url,"com.whatsapp.w4b")) return;
+        if(b.openUrlPkg("tel:+"+WA_NUM,null)) return;
+      }
+    }catch(e){}
+    toast(L("مقدرتش أفتح واتساب ولا الاتصال. الرقم: +"+WA_NUM,"Could not open WhatsApp or the dialer. Number: +"+WA_NUM));
+  }
+  function shareApp(){
+    var tile=document.getElementById("do-share-app");
+    if(tile) tile.classList.add("is-pressed");
+    var finish=function(direct){
+      var ok=String(direct).indexOf("ok")===0;
+      if(tile) tile.classList.remove("is-pressed");
+      if(ok){
+        shareErrShow("");
+        try{ localStorage.removeItem("tt_share_err"); }catch(e){}
+        toast(L("اتفتح شيت المشاركة بملف "+SHARE_NAME,"The share sheet opened with "+SHARE_NAME));
+        return;
+      }
+      var msg="build "+APP_VER+": "+direct;
+      shareErrShow(msg.slice(0,300));
+      try{ var se=document.getElementById("shareErr"); if(se) se.scrollIntoView({block:"nearest"}); }catch(e){}
+      try{ localStorage.setItem("tt_share_err",msg.slice(0,300)); }catch(e){}
+      toast(L("مشاركة التطبيق ما فتحتش — السبب مكتوب تحت الزرار","The app share did not open - the reason is shown below"));
+    };
+    setTimeout(function(){
+      var direct="";
+      try{
+        var b=window.AndroidAlarm;
+        if(!(b && typeof b.shareApkDirect==="function")) direct="method-missing";
+        else direct=String(b.shareApkDirect(SHARE_NAME, L("مشاركة التطبيق","Share app"))||"")||"empty-return";
+      }catch(e){ direct="js:"+((e&&e.message)||e); }
+      finish(direct);
+    },80);
+  }
+  var lastShareTap=0;
+  var waBtn=document.getElementById("contact-wa");
+  if(waBtn) waBtn.addEventListener("click",function(e){ e.preventDefault(); contactWhatsApp(); });
+
+  /* رقم التواصل: بيتحفظ على الجهاز، وفاضي يعني كارت «تواصل» مش بيظهر */
+  var waInput=document.getElementById("waInput"), waSave=document.getElementById("waSave"), waClear=document.getElementById("waClear");
+  function syncWaTile(){
+    var t=document.getElementById("contact-wa");
+    if(t) t.style.display = WA_NUM ? "" : "none";
+    var box=document.querySelector("#setSheet .ctiles");
+    if(box) box.className = WA_NUM ? "ctiles" : "ctiles one";
+    if(waClear) waClear.hidden = !WA_NUM;
+  }
+  function asciiDigits(v){
+    return String(v==null?"":v).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,function(d){
+      var i="٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(d); return String(i%10);
+    }).replace(/[^0-9]/g,"");
+  }
+  if(waInput) waInput.value = WA_NUM;
+  if(waSave) waSave.addEventListener("click",function(){
+    var raw=asciiDigits(waInput?waInput.value:"");
+    if(!/^[0-9]{8,15}$/.test(raw)){ toast(L("اكتب الرقم بأرقام إنجليزي، من ٨ لـ١٥ رقم، من غير + ولا مسافات.","Digits only, 8 to 15, no + or spaces.")); return; }
+    WA_NUM=raw; lsSet("tt_contact",raw); if(waInput) waInput.value=raw; syncWaTile();
+    toast(L("تم حفظ رقم التواصل.","Contact number saved."));
+  });
+  if(waClear) waClear.addEventListener("click",function(){
+    WA_NUM=""; lsSet("tt_contact",""); if(waInput) waInput.value=""; syncWaTile();
+    toast(L("اتمسح رقم التواصل.","Contact number cleared."));
+  });
+  syncWaTile();
+  var shBtn=document.getElementById("do-share-app");
+  if(shBtn) shBtn.addEventListener("click",function(e){
+    e.preventDefault();
+    var t=Date.now(); if(t-lastShareTap<700) return; lastShareTap=t;
+    shareApp();
+  });
+
+  function flip(){ var t=from; from=to; to=t; savePair(); render(); }
+  document.getElementById("swap").addEventListener("click",flip);
+  var tabSt=document.getElementById("tabSt"), tabNo=document.getElementById("tabNo");
+  tabSt.addEventListener("click",function(){
+    tabSt.classList.add("on"); tabNo.classList.remove("on");
+    document.getElementById("stMode").style.display=""; document.getElementById("noMode").style.display="none";
+  });
+  tabNo.addEventListener("click",function(){
+    tabNo.classList.add("on"); tabSt.classList.remove("on");
+    document.getElementById("noMode").style.display=""; document.getElementById("stMode").style.display="none";
+    document.getElementById("noInput").focus();
+  });
+  function findByNo(){
+    var v=document.getElementById("noInput").value.replace(/[^0-9]/g,"");
+    if(!v) return;
+    var t=(window.TRAIN_STOPS||[]).filter(function(x){return String(x.n)===v;})[0];
+    if(!t){ alert("القطار "+v+" مش عندي لسه. عندي القطارات اللي على خطك."); return; }
+    openTrain({n:t.n, cls:t.cls, meta:metaOf(t.cls), stops:t.stops, i:0, j:0});
+  }
+  document.getElementById("goNo").addEventListener("click",findByNo);
+  document.getElementById("noInput").addEventListener("keydown",function(e){ if(e.key==="Enter") findByNo(); });
+  document.getElementById("goBtn").addEventListener("click",function(){
+    document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  (function(){
+    var dp=document.getElementById("dayPick"), pill=document.getElementById("dayTxt"), rs=document.getElementById("dayReset");
+    var t=new Date(); var iso=t.getFullYear()+"-"+pad2(t.getMonth()+1)+"-"+pad2(t.getDate());
+    dp.min=iso;
+    var mx=new Date(Date.now()+90*86400000);
+    dp.max=mx.getFullYear()+"-"+pad2(mx.getMonth()+1)+"-"+pad2(mx.getDate());
+    function openPicker(){ try{ if(dp.showPicker) dp.showPicker(); else dp.click(); }catch(e){ try{dp.click();}catch(e2){} } }
+    if(pill) pill.addEventListener("click",openPicker);
+    dp.addEventListener("change",function(){ selDate=dp.value||null; render(); tick(); });
+    if(rs) rs.addEventListener("click",function(){ selDate=null; dp.value=""; render(); tick(); });
+  })();
+
+  document.getElementById("sortBtn").addEventListener("click",function(){
+    var order=["dep","fast","stops"], names={dep:L("القيام","departure"),fast:L("الأسرع","fastest"),stops:L("أقل وقفات","fewest stops")};
+    SORTNAME=names;
+    sortMode=order[(order.indexOf(sortMode)+1)%order.length];
+    this.innerHTML=ico("sort")+"ترتيب: "+names[sortMode];
+    render();
+  });
+
+
+  /* ---- quick tiles: fare calculator + all trains ---- */
+  var fareSheet=document.getElementById("fareSheet"), allSheet=document.getElementById("allSheet");
+  window.__fs=[fareSheet,allSheet];
+  var FSTN=(function(){ var s={},F=window.FARES||{}; for(var k in F){ k.split("|").forEach(function(n){ s[n]=1; }); } return Object.keys(s).sort(function(a,b){ return a.localeCompare(b,"ar"); }); })();
+  var fFrom="", fTo="";
+  var FCLASSES=["أولى مكيفة","ثانية مكيفة","ثالثة مكيفة","ثالثة تهوية"];
+
+  function farePair(a,b){
+    var F=(window.FARES||{})[a+"|"+b] || (window.FARES||{})[b+"|"+a];
+    if(!F) return null;
+    var out=[], ov=F.ov||{};
+    FCLASSES.forEach(function(c){
+      var base=(F.base&&F.base[c]!=null)?F.base[c]:null, mn=null, mx=null, cnt=0;
+      for(var n in ov){ var v=ov[n][c]; if(v!=null){ cnt++; if(mn===null||v<mn) mn=v; if(mx===null||v>mx) mx=v; } }
+      if(base!=null||mn!=null) out.push({c:c, lo:(mn!=null?mn:base), hi:(mx!=null?mx:base), cnt:cnt});
+    });
+    return out;
+  }
+
+  function renderFare(){
+    var out=document.getElementById("fareOut");
+    if(!fFrom||!fTo){
+      out.innerHTML='<div class="frnote">'+L("اختار المحطتين وأنا أقولك سعر كل درجة.","Pick both stations and I'll show each class's fare.")+'</div>';
+      return;
+    }
+    if(fFrom===fTo){
+      out.innerHTML='<div class="frnote">'+L("اختار محطتين مختلفتين.","Pick two different stations.")+'</div>';
+      return;
+    }
+    var r2=farePair(fFrom,fTo);
+    if(!r2||!r2.length){
+      out.innerHTML='<div class="frnote">'+L("مش عندي سعر محفوظ للخط ده. الأفضل تتأكد على ١٦٦١.","No saved fare for this route. Best to check on 1661.")+'</div>';
+      return;
+    }
+    var tr=rowsFor(fFrom,fTo).length;
+    var h='<div class="fhead"><b>'+S(fFrom)+' → '+S(fTo)+'</b><span>'+(tr?L(ar(tr)+" قطار",tr+" trains"):"")+'</span></div>';
+    r2.forEach(function(r){
+      var val=(r.lo===r.hi) ? (money(r.lo)+L(" ج.م"," EGP"))
+        : (L("من ","from ")+money(r.lo)+L(" لـ ","–")+money(r.hi)+L(" ج.م"," EGP"));
+      h+='<div class="fr"><span class="fl">'+ico("seat")+CN(r.c)+'</span><span class="fv">'+val+'</span></div>';
+    });
+    var anyOv=r2.some(function(r){ return r.lo!==r.hi; });
+    h+='<div class="frnote">'+(anyOv?L("السعر بيختلف حسب القطار. ","The price depends on the train. "):"")
+      +L("الأسعار من تطبيق سكك حديد مصر، راجعها على ١٦٦١.","Fares from the ENR app, double-check on 1661.")+'</div>';
+    h+='<button class="gobtn" id="fareGo" style="margin-top:8px">'+L("اعرض مواعيد الخط ده","Show trains on this route")+'</button>';
+    out.innerHTML=h;
+    var g=document.getElementById("fareGo");
+    if(g) g.addEventListener("click",function(){
+      from=fFrom; to=fTo; savePair();
+      render(); closeSheet();
+      setTimeout(function(){ document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"}); },120);
+    });
+  }
+
+  /* station picker overlay */
+  var fpick=document.getElementById("fpick"), fpInput=document.getElementById("fpInput"),
+      pList=document.getElementById("pList"), fpTarget="f";
+  function drawPick(q){
+    var other=(fpTarget==="f")?fTo:fFrom, qt=(q||"").trim(), ql=qt.toLowerCase();
+    var items=FSTN.filter(function(n){ if(n===other) return false; if(!ql) return true;
+      return n.indexOf(qt)>-1 || S(n).toLowerCase().indexOf(ql)>-1; });
+    pList.innerHTML="";
+    if(!items.length){ var li0=document.createElement("li"); li0.style.color="var(--muted)";
+      li0.textContent=L("مفيش محطة بالاسم ده","No station with that name"); pList.appendChild(li0); return; }
+    items.forEach(function(n){
+      var li=document.createElement("li"); li.textContent=S(n);
+      li.addEventListener("click",function(){
+        if(fpTarget==="f"){ fFrom=n; document.getElementById("ffInput").value=S(n); }
+        else { fTo=n; document.getElementById("ftInput").value=S(n); }
+        fpick.classList.remove("open"); renderFare();
+      });
+      pList.appendChild(li);
+    });
+  }
+  function openPick(which){
+    fpTarget=which;
+    document.getElementById("fpTitle").textContent=(which==="f")?L("محطة القيام","From station"):L("محطة الوصول","To station");
+    fpInput.value=""; drawPick(""); fpick.classList.add("open");
+    setTimeout(function(){ try{ fpInput.focus(); }catch(e){} },90);
+  }
+  fpInput.addEventListener("input",function(){ drawPick(fpInput.value); });
+  document.getElementById("fpBack").addEventListener("click",function(){ fpick.classList.remove("open"); });
+  document.getElementById("ffInput").addEventListener("click",function(){ openPick("f"); });
+  document.getElementById("ftInput").addEventListener("click",function(){ openPick("t"); });
+
+  /* all trains */
+  function drawAll(q){
+    var ul=document.getElementById("allList"), ql=(q||"").trim().toLowerCase(), h="";
+    var arr=(window.TRAIN_STOPS||[]).slice().sort(function(a,b){ return a.n-b.n; });
+    arr.forEach(function(t){
+      var a0=t.stops[0][0], b0=t.stops[t.stops.length-1][0];
+      if(ql){
+        var hay=(String(t.n)+" "+t.cls+" "+a0+" "+b0+" "+S(a0)+" "+S(b0)+" "+MT(metaOf(t.cls))).toLowerCase();
+        if(hay.indexOf(ql)<0) return;
+      }
+      h+='<li data-n="'+t.n+'"><span class="an"><b>'+L("قطار ","Train ")+ar(t.n)+'</b><span>'+MT(metaOf(t.cls))+' · '+S(a0)+' → '+S(b0)+'</span></span><span class="at">'+(t.stops[0][1]||"—")+'</span></li>';
+    });
+    ul.innerHTML=h||('<li><span class="an"><span>'+L("مفيش قطار بالرقم ده","No train with that number")+'</span></span></li>');
+  }
+  document.getElementById("allList").addEventListener("click",function(e){
+    var el=e.target;
+    while(el && el!==this && !(el.getAttribute && el.getAttribute("data-n"))) el=el.parentNode;
+    if(!el || el===this) return;
+    var num=el.getAttribute("data-n");
+    var t=(window.TRAIN_STOPS||[]).filter(function(x){ return String(x.n)===num; })[0];
+    if(!t) return;
+    allSheet.classList.remove("open");
+    openTrain({n:t.n, cls:t.cls, meta:metaOf(t.cls), stops:t.stops, i:0, j:0});
+  });
+  document.getElementById("allInput").addEventListener("input",function(){ drawAll(this.value); });
+
+  document.getElementById("tileFare").addEventListener("click",function(){
+    if(!fFrom && from && FSTN.indexOf(from)>-1) fFrom=from;
+    if(!fTo && to && FSTN.indexOf(to)>-1) fTo=to;
+    document.getElementById("ffInput").value=fFrom?S(fFrom):"";
+    document.getElementById("ftInput").value=fTo?S(fTo):"";
+    renderFare(); showSheet(fareSheet);
+  });
+  document.getElementById("tileAll").addEventListener("click",function(){
+    document.getElementById("allInput").value=""; drawAll(""); showSheet(allSheet);
+  });
+  document.getElementById("closeFare").addEventListener("click",closeSheet);
+  document.getElementById("grabFare").addEventListener("click",closeSheet);
+  document.getElementById("closeAll").addEventListener("click",closeSheet);
+  document.getElementById("grabAll").addEventListener("click",closeSheet);
+
+  function tick(){
+    var d=new Date(), c=document.getElementById("clockTxt");
+    var de=document.getElementById("dayTxt");
+    if(de){
+      var dd = selDate ? new Date(selDate+"T12:00:00") : d;
+      de.textContent = LANG==="en" ? (END[dd.getDay()]+" "+dd.getDate()+" "+ENM[dd.getMonth()]) : (ARD[dd.getDay()]+" "+ar(dd.getDate())+" "+ARM[dd.getMonth()]);
+      de.classList.toggle("on", !!selDate);
+      var rs=document.getElementById("dayReset");
+      if(rs) rs.style.display = selDate ? "" : "none";
+    }
+    if(H24){ c.textContent=pad2(d.getHours())+":"+pad2(d.getMinutes()); }
+    else { var h=d.getHours(),h12=h%12; if(h12===0)h12=12;
+      c.textContent=h12+":"+pad2(d.getMinutes())+" "+(h<12?L("ص","AM"):L("م","PM")); }
+  }
+  THEME=lsGet("tt_theme","auto"); H24=lsGet("tt_clock","12")==="24"; LANG=lsGet("tt_lang","ar"); ACCENT=lsGet("tt_accent","indigo");
+  applyTheme(); applyAccent(); applyLang(); markSeg(); markLang(); syncThemeBtn(); restoreShareErr();
+  [sheet,setSheet].concat(window.__fs||[]).forEach(attachDrag);
+  document.getElementById("fromInput").value=S(from);
+  document.getElementById("toInput").value=S(to);
+  render(); tick();
+  setInterval(tick,10000);
+  setInterval(render,30000);
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden){ tick(); render(); } });
+})();
+</script>
+<style>
+  /* money, class badges and notes follow the accent picked in Settings */
+  [data-theme] .price.alt{background:var(--field);color:var(--muted)}
+  [data-theme] .ic.vip{background:var(--accent-soft);color:var(--accent)}
+  [data-theme] .rline .t .nd{color:var(--accent)}
+  [data-theme] .next .dot{background:var(--accent)}
+</style>
+<style>
+  /* fit any phone: small screens tighten up, big screens breathe */
+  .brand{flex-wrap:nowrap;gap:8px}
+  .brand .clock{white-space:nowrap}
+  #tBrand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:380px){
+    .top{padding-left:12px;padding-right:12px}
+    .brand{font-size:11px;gap:6px}
+    .brand .clock{padding:4px 7px;font-size:11px}
+    .brand .clock .ico{width:11px;height:11px}
+    .brand .bico{width:28px;height:28px;border-radius:9px}
+    .brand .gear{width:31px;height:31px;border-radius:11px}
+    .brand .gear .ico{width:17px;height:17px}
+    .brand .hright{gap:5px}
+    h1{font-size:17.5px;line-height:1.4}
+    .sub{font-size:11.5px}
+    .top{padding-bottom:12px}
+    .searchcard{margin:0 10px 0;padding:10px}
+    .tiles{gap:7px;margin:8px 10px 0}
+    .tile{padding:10px 8px;font-size:12px;gap:6px}
+    .tile .tic{width:26px;height:26px}
+    .gobtn{padding:13px;font-size:14.5px}
+    .seg button{padding:10px 8px;font-size:12.5px}
+    .next .time{font-size:24px}
+    .card{border-radius:18px;padding:12px 12px}
+    .fld{padding:10px 12px}
+  }
+  @media (min-width:430px){
+    .top{padding-left:20px;padding-right:20px}
+    h1{font-size:21px}
+    .searchcard{margin:-18px 16px 0}
+    .tiles{margin:10px 16px 0}
+    .next .time{font-size:30px}
+  }
+</style>
+<style>
+  /* credit line, contact tiles and app share, in Settings */
+  #setSheet{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .credit{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center}
+  .credit .cname{font-weight:700;color:var(--ink)}
+  .ctiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+  .ctiles.one{grid-template-columns:1fr}
+  .crow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+  .crow input{width:100%;box-sizing:border-box;background:var(--field);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:14px;direction:ltr;text-align:left}
+  .crow button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:12px;padding:11px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .crow button.ghost{background:transparent;color:var(--accent)}
+  .ctile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:92px;padding:8px;margin:0;width:100%;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+  .ctile:active{background:var(--accent-soft)}
+  .ctile.is-pressed{opacity:.55}
+  .cgl{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+  .cgl .ico{width:21px;height:21px}
+  #contact-wa .cgl{background:#25d36626;color:#1faa52}
+  #contact-wa .cgl path{fill:currentColor;stroke:none}
+  .clbl{font-size:13px;font-weight:700;line-height:1.3;text-align:center}
+  .cnote{margin:9px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted)}
+  .cerr{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:#fdecea;color:#a01a12;font-size:11.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere;text-align:left;direction:ltr}
+  [data-theme="dark"] .cerr{background:#3a1d1b;color:#ff9b93}
+  [data-theme="dark"] #contact-wa .cgl{color:#3ddc84}
+</style>
+</body>
+</html>
