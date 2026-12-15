@@ -108,3 +108,17 @@ No keystore or password may go into the source archive: the repo is public.
   dialog and the fare page, so those rows follow too.
 - English is unchanged by construction: start/end resolve to left/right in LTR.
 - APK 233,434 bytes. The six asset files are byte-identical to 12.4-12.9.
+
+## 13.1 (versionCode 102)
+- New: the app tells you when a newer release exists. On launch it asks the GitHub releases API
+  for the latest tag, compares it with the installed versionName, and shows a dismissible bar
+  under the route card: "فيه نسخة جديدة X" with a تحديث button that opens the APK download, and a
+  cross that hides that version for good (pref upd_skip).
+- Offline-safe by construction: the request runs on a daemon thread with 4s connect and read
+  timeouts, every failure is swallowed, and the result is cached for 12 hours (pref upd_at), so a
+  phone with no internet never waits on it and never retries in a loop.
+- Version compare is numeric per component, not lexical: 13.10 > 13.9, 14 > 13.9, 13.0.1 > 13.0.
+  Checked with 12 cases on the JVM against the compiled class.
+- New permission: android.permission.INTERNET. No runtime prompt; the app is otherwise unchanged
+  and fully usable without a network.
+- APK 233,434 bytes. The six asset files are byte-identical to 12.4-13.0.

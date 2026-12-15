@@ -31,6 +31,7 @@ public class MainPage {
     private android.widget.EditText noInput;
     private ImageView starBtn;
     private TextView cdTv, sortBtn, countTv, footerTv;
+    private LinearLayout updateBar;
 
     public MainPage(MainActivity act) {
         this.a = act;
@@ -58,6 +59,10 @@ public class MainPage {
         tb.addView(summaryTv);
         col.addView(tb);
         col.addView(routeCard());
+        updateBar = Ui.col(a);
+        updateBar.setVisibility(View.GONE);
+        col.addView(updateBar);
+        checkUpdate();
         favRowView = favRow();
         col.addView(favRowView);
         hero = buildHero();
@@ -74,6 +79,67 @@ public class MainPage {
         footerTv.setGravity(Gravity.CENTER);
         footerTv.setLayoutParams(Ui.lpm(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 18, 14, 18, 10));
         col.addView(footerTv);
+    }
+
+
+    /** Quietly asks GitHub whether a newer build exists. Offline is a no-op. */
+    private void checkUpdate() {
+        Update.check(a, new Update.Cb() {
+            public void onNewer(String version, String apkUrl, String pageUrl) {
+                showUpdate(version, apkUrl);
+            }
+        });
+    }
+
+    private void showUpdate(final String version, final String apkUrl) {
+        Palette P = a.P;
+        if (updateBar.getChildCount() > 0) return;
+        LinearLayout box = Ui.row(a);
+        box.setBackground(Ui.roundStroke(P.accentSoft, 14, P.accent, 0.8f));
+        box.setLayoutParams(Ui.lpm(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 12, 8, 12, 0));
+        Ui.pad(box, 12, 9, 8, 9);
+
+        LinearLayout texts = Ui.col(a);
+        texts.setLayoutParams(Ui.lpw(1f, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView t1 = Ui.tv(a, S.t("فيه نسخة جديدة " + version, "Version " + version + " is out"), 13, P.ink, true);
+        t1.setSingleLine(true);
+        t1.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        texts.addView(t1);
+        TextView t2 = Ui.tv(a, S.t("اضغط لتحديث التطبيق", "Tap to update the app"), 11.5f, P.muted, false);
+        t2.setLayoutParams(Ui.lpm(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 2, 0, 0));
+        texts.addView(t2);
+        box.addView(texts);
+
+        TextView go = Ui.tv(a, S.t("تحديث", "Update"), 12, P.accent, true);
+        go.setGravity(Gravity.CENTER);
+        go.setBackground(Ui.round(P.card, 10));
+        go.setLayoutParams(Ui.lpm(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(32), 8, 0, 4, 0));
+        Ui.pad(go, 12, 0, 12, 0);
+        box.addView(go);
+
+        ImageView close = Ui.icon(a, R.drawable.ic_close, P.muted, 14);
+        close.setLayoutParams(Ui.lpm(Ui.dp(28), Ui.dp(28), 0, 0, 0, 0));
+        Ui.pad(close, 7, 7, 7, 7);
+        box.addView(close);
+
+        View.OnClickListener open = new View.OnClickListener() {
+            public void onClick(View v) {
+                boolean ok = ShareKit.openUrlPkg(a, apkUrl, null);
+                if (!ok) Ui.toast(a, S.t("مش قادر أفتح الرابط", "Could not open the link"));
+            }
+        };
+        box.setOnClickListener(open);
+        go.setOnClickListener(open);
+        close.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                a.prefs.set("upd_skip", version);
+                updateBar.removeAllViews();
+                updateBar.setVisibility(View.GONE);
+            }
+        });
+        Ui.press(box);
+        updateBar.addView(box);
+        updateBar.setVisibility(View.VISIBLE);
     }
 
     /** Space for the bottom bar so the last card can always clear it. */
