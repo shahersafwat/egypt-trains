@@ -152,3 +152,8 @@ No keystore or password may go into the source archive: the repo is public.
 - MainActivity.onResume() now calls mainPage.checkUpdateNow(), so coming back to the app is a
   fresh chance to see a release that went up meanwhile. The cold-launch check is unchanged.
 - Nothing else changed.
+
+## 13.5 (versionCode 106)
+- Version bump only: versionCode 106, versionName 13.5. The compiled classes.dex is byte-identical
+  to 13.4 and the six asset files are unchanged, so the only difference is the manifest's version
+  pair. It exists so a 13.4 install has a newer release to find within a minute.
