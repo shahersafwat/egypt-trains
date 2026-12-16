@@ -136,3 +136,10 @@ No keystore or password may go into the source archive: the repo is public.
   the star 42dp, the sort chip 36dp. They are labelled controls, not bare crosses, so they were
   left alone rather than resized under him.
 - APK 233,434 bytes. The six asset files are byte-identical to 12.4-13.1.
+
+## 13.3 (versionCode 104)
+- Version bump only: versionCode 104, versionName 13.3. Nothing else in the tree changed. The
+  compiled classes.dex is byte-identical to 13.2 (sha256 f2d5c7d8...407269f) and the six asset
+  files are unchanged, so the only difference in the APK is the manifest's version pair.
+- Exists so there is a release above 13.2 for the update bar to find: the check shipped in 13.2,
+  so a build he installs at 13.2 needs something newer on GitHub to show the bar.
