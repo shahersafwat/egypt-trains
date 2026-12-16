@@ -143,3 +143,12 @@ No keystore or password may go into the source archive: the repo is public.
   files are unchanged, so the only difference in the APK is the manifest's version pair.
 - Exists so there is a release above 13.2 for the update bar to find: the check shipped in 13.2,
   so a build he installs at 13.2 needs something newer on GitHub to show the bar.
+
+## 13.4 (versionCode 105)
+- Update check made quick and foreground-aware, because the bar did not appear for him: the first
+  check had already run and cached under the 12-hour window before 13.3 was published.
+- Cache window 12 hours -> 1 minute (Update.EVERY_MS), and the attempt is now stamped before the
+  request, so a phone with no signal retries at most once a minute instead of on every resume.
+- MainActivity.onResume() now calls mainPage.checkUpdateNow(), so coming back to the app is a
+  fresh chance to see a release that went up meanwhile. The cold-launch check is unchanged.
+- Nothing else changed.

@@ -62,7 +62,7 @@ public class MainPage {
         updateBar = Ui.col(a);
         updateBar.setVisibility(View.GONE);
         col.addView(updateBar);
-        checkUpdate();
+        checkUpdateNow();
         favRowView = favRow();
         col.addView(favRowView);
         hero = buildHero();
@@ -83,7 +83,7 @@ public class MainPage {
 
 
     /** Quietly asks GitHub whether a newer build exists. Offline is a no-op. */
-    private void checkUpdate() {
+    public void checkUpdateNow() {
         Update.check(a, new Update.Cb() {
             public void onNewer(String version, String apkUrl, String pageUrl) {
                 showUpdate(version, apkUrl);

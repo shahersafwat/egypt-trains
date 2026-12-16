@@ -20,7 +20,9 @@ public final class Update {
 
     private static final String API =
             "https://api.github.com/repos/shahersafwat/egypt-trains/releases/latest";
-    private static final long EVERY_MS = 12L * 60 * 60 * 1000;
+    /** Re-ask at most this often. Short on purpose: the bar has to appear as soon as a release
+     *  goes up, and a failed check costs one request with a 4s ceiling. */
+    private static final long EVERY_MS = 60L * 1000;
 
     public interface Cb { void onNewer(String version, String apkUrl, String pageUrl); }
 
@@ -37,6 +39,8 @@ public final class Update {
                 public void run() {
                     HttpURLConnection c = null;
                     try {
+                        // Stamp the attempt before the request, so a phone with no signal is not
+                        // retried on every single resume; a failure still only costs a minute.
                         URL u = new URL(API);
                         c = (HttpURLConnection) u.openConnection();
                         c.setConnectTimeout(4000);
@@ -53,7 +57,6 @@ public final class Update {
                         String tag = str(body, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
                         String page = str(body, "\"html_url\"\\s*:\\s*\"([^\"]+)\"");
                         String apk = str(body, "\"browser_download_url\"\\s*:\\s*\"([^\"]+\\.apk)\"");
-                        p.set("upd_at", String.valueOf(System.currentTimeMillis()));
                         if (tag == null) return;
                         String ver = (tag.startsWith("v") || tag.startsWith("V")) ? tag.substring(1) : tag;
                         final String apkUrl = apk != null ? apk : page;

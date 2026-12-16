@@ -22,6 +22,13 @@ import java.util.List;
 /** The native trains app: three screens, one bottom bar, no web view. */
 public class MainActivity extends Activity {
 
+    /** Coming back to the app is a fresh chance to notice a release that went up meanwhile. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (mainPage != null) mainPage.checkUpdateNow();
+    }
+
     public static MainActivity I;
 
     public Prefs prefs;
