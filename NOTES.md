@@ -122,3 +122,17 @@ No keystore or password may go into the source archive: the repo is public.
 - New permission: android.permission.INTERNET. No runtime prompt; the app is otherwise unchanged
   and fully usable without a network.
 - APK 233,434 bytes. The six asset files are byte-identical to 12.4-13.0.
+
+## 13.2 (versionCode 103)
+- Close marks were the smallest touch targets in the app: 14dp in the header date chip and in each
+  favourite chip, 36dp on the three dialogs, 28dp on the update bar. All raised to a proper hit
+  area with the same visual glyph size: 44dp on the dialogs (settings, train, station picker),
+  40dp on the update bar, 26dp inside the two chips.
+- Nothing else was open from the 12.6-13.0 round: touching cards, WhatsApp contact icon, black
+  rail, clipped icon, share filename and the RTL margins all shipped and are present.
+- Launcher icon re-measured from the built APK: content box centred at (215.5, 215.5) of the 432
+  layer, exactly the layer centre, so the 12.8 centring fix is intact.
+- Still small and untouched, for the record: the alert pill is 34dp tall, the swap button 38dp,
+  the star 42dp, the sort chip 36dp. They are labelled controls, not bare crosses, so they were
+  left alone rather than resized under him.
+- APK 233,434 bytes. The six asset files are byte-identical to 12.4-13.1.

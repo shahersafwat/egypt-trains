@@ -74,9 +74,10 @@ public class Header {
             dateText.setEllipsize(TextUtils.TruncateAt.END);
             dateChip.addView(dateText);
             dateClear = Ui.icon(a, R.drawable.ic_close, P.muted, 14);
-            LinearLayout.LayoutParams clp = Ui.lpm(Ui.dp(14), Ui.dp(14), 0, 0, 0, 0);
-            clp.setMarginStart(Ui.dp(8)); // start, not left: the gap must stay between label and icon in RTL
+            LinearLayout.LayoutParams clp = Ui.lpm(Ui.dp(26), Ui.dp(26), 0, 0, 0, 0);
+            clp.setMarginStart(Ui.dp(2)); // start, not left: the gap must stay between label and icon in RTL
             dateClear.setLayoutParams(clp);
+            Ui.pad(dateClear, 6, 6, 6, 6);
             dateClear.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { a.clearDate(); }
             });

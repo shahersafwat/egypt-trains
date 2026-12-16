@@ -45,8 +45,8 @@ public class TrainDialog {
         Ui.pad(head, 14, 4, 14, 8);
         ImageView x = Ui.icon(a, R.drawable.ic_close, P.muted, 16);
         x.setBackground(Ui.round(P.field, 12));
-        x.setLayoutParams(Ui.lpm(Ui.dp(36), Ui.dp(36), 10, 0, 10, 0));
-        Ui.pad(x, 10, 10, 10, 10);
+        x.setLayoutParams(Ui.lpm(Ui.dp(44), Ui.dp(44), 10, 0, 10, 0));
+        Ui.pad(x, 14, 14, 14, 14);
         x.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { d.dismiss(); }
         });

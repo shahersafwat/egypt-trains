@@ -49,8 +49,8 @@ public class StationPicker {
         Ui.pad(head, 14, 6, 14, 8);
         ImageView back = Ui.icon(a, R.drawable.ic_close, P.muted, 16);
         back.setBackground(Ui.round(P.field, 12));
-        back.setLayoutParams(Ui.lpm(Ui.dp(36), Ui.dp(36), 10, 0, 10, 0));
-        Ui.pad(back, 10, 10, 10, 10);
+        back.setLayoutParams(Ui.lpm(Ui.dp(44), Ui.dp(44), 10, 0, 10, 0));
+        Ui.pad(back, 14, 14, 14, 14);
         back.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { d.dismiss(); }
         });

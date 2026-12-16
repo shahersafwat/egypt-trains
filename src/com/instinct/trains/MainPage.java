@@ -117,9 +117,9 @@ public class MainPage {
         Ui.pad(go, 12, 0, 12, 0);
         box.addView(go);
 
-        ImageView close = Ui.icon(a, R.drawable.ic_close, P.muted, 14);
-        close.setLayoutParams(Ui.lpm(Ui.dp(28), Ui.dp(28), 0, 0, 0, 0));
-        Ui.pad(close, 7, 7, 7, 7);
+        ImageView close = Ui.icon(a, R.drawable.ic_close, P.muted, 16);
+        close.setLayoutParams(Ui.lpm(Ui.dp(40), Ui.dp(40), 0, 0, 0, 0));
+        Ui.pad(close, 12, 12, 12, 12);
         box.addView(close);
 
         View.OnClickListener open = new View.OnClickListener() {
@@ -407,7 +407,8 @@ public class MainPage {
             label.setLayoutParams(Ui.lpm(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 6, 0, 8, 0));
             chip.addView(label);
             ImageView x = Ui.icon(a, R.drawable.ic_close, P.muted, 14);
-            x.setLayoutParams(Ui.lpm(Ui.dp(14), Ui.dp(14), 0, 0, 6, 0));
+            x.setLayoutParams(Ui.lpm(Ui.dp(26), Ui.dp(26), 0, 0, 4, 0));
+            Ui.pad(x, 6, 6, 6, 6);
             x.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     List<String> l = a.favs();
