@@ -49,3 +49,9 @@ Latest release and APK: [Releases](https://github.com/shahersafwat/egypt-trains/
     KEYSTORE=... KS_ALIAS=egypttrains KS_PASS=... KEY_PASS=... bash build.sh
 
 The signing key is not in this repository, and every build must use the same key so an update installs over the old app. Design decisions and history are in [NOTES.md](NOTES.md).
+
+---
+
+## الترخيص / License
+
+MIT — شوف [LICENSE](LICENSE) / see [LICENSE](LICENSE).
