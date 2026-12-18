@@ -1,0 +1,12 @@
+build/
+out/
+*.class
+*.apk
+*.ap_
+*.dex
+*.jar
+local.properties
+.gradle/
+.idea/
+*.iml
+.DS_Store
